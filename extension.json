@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "id": "digital-life-planner",
+  "name": "Digital Life Planner",
+  "version": "0.7.3",
+  "description": "Standalone local browser Digital Life Planner and ASCII Study Buddies companion for Brightspace Study Sync.",
+  "category": "study",
+  "tier": "community",
+  "default_enabled": false,
+  "workspace_contract": {
+    "notebooklm_isolated": true,
+    "local_only": true,
+    "runtime_state_file": "planner-data.json"
+  },
+  "panel_cards": [
+    {
+      "id": "digital-life-planner",
+      "title": "Digital Life Planner",
+      "description": "Open the standalone local planner and ASCII Study Buddies companion (http://127.0.0.1:9496).",
+      "slot": "launcher",
+      "actions": [
+        {
+          "id": "open-local-planner",
+          "label": "Launch Local Planner",
+          "kind": "prompt",
+          "prompt": "Guide me through launching the standalone Digital Life Planner companion locally by running 'node server.mjs' inside the bss-digital-life-planner directory and opening http://127.0.0.1:9496. Keep planner data isolated from NotebookLM sources."
+        }
+      ]
+    }
+  ]
+}

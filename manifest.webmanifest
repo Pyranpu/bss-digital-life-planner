@@ -1,0 +1,9 @@
+{
+  "name": "BSS Digital Life Planner (Demo)",
+  "short_name": "Life Planner",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fbf9f6",
+  "theme_color": "#8aa399",
+  "description": "Standalone desktop browser demo emulating GGC Planners Digital Life Planner for BSS."
+}
