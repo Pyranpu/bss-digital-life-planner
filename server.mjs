@@ -5,12 +5,19 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const BSS_ROOT = path.resolve(__dirname, '..');
 const args = process.argv.slice(2);
 const portIdx = args.indexOf('--port');
 const PORT = portIdx !== -1 && args[portIdx + 1] ? Number(args[portIdx + 1]) : 9496;
+const bssRootIdx = args.indexOf('--bss-root');
+const rawBssRoot = bssRootIdx !== -1 && args[bssRootIdx + 1]
+  ? args[bssRootIdx + 1]
+  : (process.env.BSS_ROOT || '');
+const BSS_ROOT = rawBssRoot.trim() ? path.resolve(rawBssRoot.trim()) : null;
 const HOST = '127.0.0.1';
 const DATA_FILE = path.join(__dirname, 'planner-data.json');
+const MAX_STATE_BYTES = 10 * 1024 * 1024;
+const ALLOWED_HOSTS = new Set([`127.0.0.1:${PORT}`, `localhost:${PORT}`]);
+const ALLOWED_ORIGINS = new Set([`http://127.0.0.1:${PORT}`, `http://localhost:${PORT}`]);
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -40,7 +47,46 @@ function readJsonSafe(filePath) {
   }
 }
 
+function isAllowedMutationRequest(req) {
+  const host = String(req.headers.host || '').toLowerCase();
+  if (!ALLOWED_HOSTS.has(host)) return false;
+
+  const origin = req.headers.origin;
+  if (origin !== undefined) {
+    return ALLOWED_ORIGINS.has(origin);
+  }
+
+  const fetchSite = req.headers['sec-fetch-site'];
+  if (fetchSite !== undefined && fetchSite !== 'same-origin' && fetchSite !== 'none') {
+    return false;
+  }
+
+  const referer = req.headers.referer;
+  if (referer !== undefined) {
+    try {
+      return ALLOWED_ORIGINS.has(new URL(referer).origin);
+    } catch {
+      return false;
+    }
+  }
+  return true;
+}
+
 function getBssContext() {
+  const hasStudyPanel = fs.existsSync(path.join(__dirname, 'bss-study-panel.html'));
+  if (!BSS_ROOT) {
+    return {
+      name: 'Brightspace Study Sync',
+      version: '0.7.3',
+      description: '',
+      skillsCount: 0,
+      skills: [],
+      hasStudyPanel,
+      pipelineStatus: 'standalone',
+      pipelineMessage: 'Standalone local planner mode',
+      lastRefinedAt: null,
+    };
+  }
   const plugin = readJsonSafe(path.join(BSS_ROOT, 'plugin.json')) || {};
   const geminiState = readJsonSafe(path.join(BSS_ROOT, '.brightspace-sync', 'gemini_state.json')) || {};
   const skillsDir = path.join(BSS_ROOT, 'skills');
@@ -55,11 +101,11 @@ function getBssContext() {
   } catch {}
   return {
     name: plugin.displayName || plugin.name || 'Brightspace Study Sync',
-    version: plugin.version || '0.7.2',
+    version: plugin.version || '0.7.3',
     description: plugin.description || '',
     skillsCount: skills.length,
     skills,
-    hasStudyPanel: fs.existsSync(path.join(__dirname, 'bss-study-panel.html')),
+    hasStudyPanel,
     pipelineStatus: geminiState.status || 'ready',
     pipelineMessage: geminiState.status_message || 'Connected to local BSS workspace',
     lastRefinedAt: geminiState.last_refined_at || null,
@@ -97,32 +143,88 @@ const server = http.createServer((req, res) => {
     }
 
     if (req.method === 'POST') {
-      let body = '';
+      if (!isAllowedMutationRequest(req)) {
+        return sendJson(res, 403, { error: 'Forbidden cross-origin request' });
+      }
+      const chunks = [];
+      let byteLen = 0;
+      let tooLarge = false;
       req.on('data', (chunk) => {
-        body += chunk;
-        if (body.length > 10 * 1024 * 1024) req.destroy();
+        if (tooLarge) return;
+        byteLen += chunk.length;
+        if (byteLen > MAX_STATE_BYTES) {
+          tooLarge = true;
+          sendJson(res, 413, { error: 'Payload too large' });
+          req.destroy();
+          return;
+        }
+        chunks.push(chunk);
       });
       req.on('end', () => {
+        if (tooLarge) return;
+        let parsed;
         try {
-          const parsed = JSON.parse(body);
-          fs.writeFileSync(DATA_FILE, JSON.stringify(parsed, null, 2), 'utf-8');
-          return sendJson(res, 200, { ok: true, savedAt: new Date().toISOString() });
+          parsed = JSON.parse(Buffer.concat(chunks).toString('utf-8'));
         } catch {
           return sendJson(res, 400, { error: 'Invalid JSON payload' });
+        }
+        const tmpFile = `${DATA_FILE}.tmp`;
+        try {
+          fs.writeFileSync(tmpFile, JSON.stringify(parsed, null, 2), 'utf-8');
+          fs.renameSync(tmpFile, DATA_FILE);
+          return sendJson(res, 200, { ok: true, savedAt: new Date().toISOString() });
+        } catch {
+          try { if (fs.existsSync(tmpFile)) fs.unlinkSync(tmpFile); } catch {}
+          return sendJson(res, 500, { error: 'Failed to save planner state' });
         }
       });
       return;
     }
 
     if (req.method === 'DELETE') {
-      if (fs.existsSync(DATA_FILE)) fs.unlinkSync(DATA_FILE);
-      return sendJson(res, 200, { ok: true, reset: true });
+      if (!isAllowedMutationRequest(req)) {
+        return sendJson(res, 403, { error: 'Forbidden cross-origin request' });
+      }
+      try {
+        if (fs.existsSync(DATA_FILE)) fs.unlinkSync(DATA_FILE);
+        return sendJson(res, 200, { ok: true, reset: true });
+      } catch {
+        return sendJson(res, 500, { error: 'Failed to reset planner state' });
+      }
     }
   }
 
-  const safePath = url.pathname === '/' ? '/index.html' : url.pathname;
-  const resolved = path.normalize(path.join(__dirname, safePath));
-  if (!resolved.startsWith(__dirname) || !fs.existsSync(resolved) || fs.statSync(resolved).isDirectory()) {
+  const rawPathname = (req.url || '/').split('?')[0];
+  let safePath;
+  try {
+    safePath = decodeURIComponent(rawPathname === '/' ? '/index.html' : rawPathname);
+  } catch {
+    res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('Bad request');
+    return;
+  }
+  if (safePath.includes('\0')) {
+    res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('Bad request');
+    return;
+  }
+  const segments = safePath.split(/[\\/]+/).filter(Boolean);
+  const blocked = segments.some((seg) => {
+    const low = seg.toLowerCase();
+    return seg.startsWith('.') || low === 'planner-data.json' || low === 'planner-data.json.tmp';
+  });
+  if (blocked) {
+    res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('Forbidden');
+    return;
+  }
+  const resolved = path.resolve(__dirname, '.' + safePath);
+  if (!resolved.startsWith(__dirname + path.sep)) {
+    res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('Forbidden');
+    return;
+  }
+  if (!fs.existsSync(resolved) || fs.statSync(resolved).isDirectory()) {
     res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
     res.end('Not found');
     return;

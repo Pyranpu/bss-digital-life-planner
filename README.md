@@ -13,7 +13,10 @@ node server.mjs
 ```
 
 Open `http://127.0.0.1:9496` in your browser. Pass `--port <number>` to bind a
-different localhost port.
+different localhost port. To optionally link a Brightspace Study Sync checkout
+for live workspace context, pass `--bss-root <path>` or set the `BSS_ROOT`
+environment variable; when unset, the server runs standalone with `'0.7.3'`
+defaults.
 
 Planner state is stored locally on disk in `planner-data.json`, which is listed
 in `.gitignore` so personal calendar entries, notes, and tasks are never
@@ -41,14 +44,3 @@ Validate against Brightspace Study Sync:
 ```bash
 python path/to/brightspace-study-sync-desktop/scripts/extension_registry.py validate .
 ```
-
-## Known Follow-ups
-
-- `server.mjs` still resolves `BSS_ROOT` as `path.resolve(__dirname, '..')`,
-  which assumes this folder sits inside the BSS repo rather than as a sibling
-  checkout.
-- `server.mjs` static path guard uses `resolved.startsWith(__dirname)` without
-  a trailing path separator.
-- `server.mjs` fallback version reads `'0.7.2'` when `plugin.json` is absent.
-- `index.html` contains sample demo seed records (projects, calendar items,
-  and a sample trip) that should be generalized before public distribution.
