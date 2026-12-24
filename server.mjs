@@ -77,7 +77,7 @@ function getBssContext() {
   if (!BSS_ROOT) {
     return {
       name: 'Brightspace Study Sync',
-      version: '0.7.3',
+      version: '0.7.5',
       description: '',
       skillsCount: 0,
       skills: [],
@@ -101,7 +101,7 @@ function getBssContext() {
   } catch {}
   return {
     name: plugin.displayName || plugin.name || 'Brightspace Study Sync',
-    version: plugin.version || '0.7.3',
+    version: plugin.version || '0.7.5',
     description: plugin.description || '',
     skillsCount: skills.length,
     skills,

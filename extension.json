@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "id": "digital-life-planner",
   "name": "Digital Life Planner",
-  "version": "0.7.3",
+  "version": "0.7.5",
   "description": "Standalone local browser Digital Life Planner and ASCII Study Buddies companion for Brightspace Study Sync.",
   "category": "study",
   "tier": "community",

@@ -1,6 +1,6 @@
 # BSS Digital Life Planner
 
-Standalone community companion extracted from Brightspace Study Sync (v0.7.3).
+Standalone community companion extracted from Brightspace Study Sync (v0.7.5).
 Provides the local desktop browser Digital Life Planner UI and the ASCII Study
 Buddies catalog (`buddies.js`) with an isolated runtime state file.
 
@@ -15,7 +15,7 @@ node server.mjs
 Open `http://127.0.0.1:9496` in your browser. Pass `--port <number>` to bind a
 different localhost port. To optionally link a Brightspace Study Sync checkout
 for live workspace context, pass `--bss-root <path>` or set the `BSS_ROOT`
-environment variable; when unset, the server runs standalone with `'0.7.3'`
+environment variable; when unset, the server runs standalone with `'0.7.5'`
 defaults.
 
 Planner state is stored locally on disk in `planner-data.json`, which is listed
