@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="bss" data-mode="light" data-paper="dot" data-density="standard" data-gradient="solid">
+<html lang="en" data-theme="bss" data-season="none" data-mode="light" data-paper="dot" data-density="standard" data-gradient="solid">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -62,6 +62,180 @@
       --shadow-popover: 0 8px 24px rgba(0, 0, 0, 0.42), 0 20px 52px rgba(0, 0, 0, 0.48);
     }
 
+    /* 4 Seasonal Preset Themes (WCAG AA verified Light & Dark, decoupled from data-theme) */
+    [data-season="spring"] {
+      --bg: #faf7f5;
+      --surface: #ffffff;
+      --surface-2: #f4eeec;
+      --accent: #a65465;
+      --accent-soft: rgba(166, 84, 101, 0.12);
+      --text: #1f1b1a;
+      --muted: #6c6260;
+      --paper-ink: rgba(94, 125, 108, 0.07);
+    }
+    [data-mode="dark"][data-season="spring"] {
+      --bg: #171916;
+      --surface: #20231e;
+      --surface-2: #292d27;
+      --accent: #d98fa0;
+      --accent-soft: rgba(217, 143, 160, 0.15);
+      --text: #eeeae6;
+      --muted: #aba4a0;
+      --paper-ink: rgba(217, 143, 160, 0.07);
+    }
+    [data-season="summer"] {
+      --bg: #fbf9f3;
+      --surface: #ffffff;
+      --surface-2: #f4f0e4;
+      --accent: #8f6319;
+      --accent-soft: rgba(143, 99, 25, 0.12);
+      --text: #1d1a14;
+      --muted: #665e50;
+      --paper-ink: rgba(66, 120, 115, 0.065);
+    }
+    [data-mode="dark"][data-season="summer"] {
+      --bg: #161816;
+      --surface: #1f221e;
+      --surface-2: #282c26;
+      --accent: #d6a954;
+      --accent-soft: rgba(214, 169, 84, 0.15);
+      --text: #efeae0;
+      --muted: #a9a293;
+      --paper-ink: rgba(214, 169, 84, 0.065);
+    }
+    [data-season="autumn"] {
+      --bg: #faf6f1;
+      --surface: #ffffff;
+      --surface-2: #f3eae0;
+      --accent: #9c4a2e;
+      --accent-soft: rgba(156, 74, 46, 0.12);
+      --text: #1f1916;
+      --muted: #6a5e56;
+      --paper-ink: rgba(156, 74, 46, 0.065);
+    }
+    [data-mode="dark"][data-season="autumn"] {
+      --bg: #181412;
+      --surface: #221c19;
+      --surface-2: #2c2420;
+      --accent: #dd8867;
+      --accent-soft: rgba(221, 136, 103, 0.15);
+      --text: #f0e8e2;
+      --muted: #aea299;
+      --paper-ink: rgba(221, 136, 103, 0.065);
+    }
+    [data-season="winter"] {
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --surface-2: #edf1f6;
+      --accent: #3d5f94;
+      --accent-soft: rgba(61, 95, 148, 0.12);
+      --text: #181c22;
+      --muted: #58616e;
+      --paper-ink: rgba(61, 95, 148, 0.065);
+    }
+    [data-mode="dark"][data-season="winter"] {
+      --bg: #13161b;
+      --surface: #1b1f26;
+      --surface-2: #242933;
+      --accent: #82a7db;
+      --accent-soft: rgba(130, 167, 219, 0.15);
+      --text: #e9eef5;
+      --muted: #9da7b5;
+      --paper-ink: rgba(130, 167, 219, 0.065);
+    }
+
+    /* Pure HTML/CSS Seasonal Ambient Layer (z-index: 0 behind .sidebar & .main) */
+    #seasonalAmbientLayer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    #seasonalAmbientLayer span {
+      position: absolute;
+      top: -24px;
+      left: var(--x, 50%);
+      opacity: 0;
+      will-change: transform, opacity;
+      pointer-events: none;
+    }
+    @keyframes seasonFallPetal {
+      0%   { transform: translate3d(0, -10px, 0) rotate(0deg); opacity: 0; }
+      12%  { opacity: var(--op, 0.52); }
+      50%  { transform: translate3d(var(--drift, 28px), 52vh, 0) rotate(160deg); opacity: var(--op, 0.52); }
+      88%  { opacity: var(--op, 0.44); }
+      100% { transform: translate3d(calc(var(--drift, 28px) * -0.4), 108vh, 0) rotate(320deg); opacity: 0; }
+    }
+    @keyframes seasonDriftMote {
+      0%   { transform: translate3d(0, 0, 0) scale(0.8); opacity: 0; }
+      25%  { opacity: var(--op, 0.55); }
+      50%  { transform: translate3d(var(--drift, 22px), -36px, 0) scale(1.15); opacity: calc(var(--op, 0.55) * 0.85); }
+      75%  { opacity: var(--op, 0.45); }
+      100% { transform: translate3d(calc(var(--drift, 22px) * -0.6), -78px, 0) scale(0.85); opacity: 0; }
+    }
+    @keyframes seasonTumbleLeaf {
+      0%   { transform: translate3d(0, -12px, 0) rotate(0deg); opacity: 0; }
+      12%  { opacity: var(--op, 0.48); }
+      45%  { transform: translate3d(var(--drift, -30px), 48vh, 0) rotate(190deg); opacity: var(--op, 0.48); }
+      88%  { opacity: var(--op, 0.4); }
+      100% { transform: translate3d(calc(var(--drift, -30px) * 0.5), 108vh, 0) rotate(390deg); opacity: 0; }
+    }
+    @keyframes seasonSnowDrift {
+      0%   { transform: translate3d(0, -10px, 0); opacity: 0; }
+      15%  { opacity: var(--op, 0.6); }
+      85%  { opacity: var(--op, 0.5); }
+      100% { transform: translate3d(var(--drift, 40px), 108vh, 0); opacity: 0; }
+    }
+    #seasonalAmbientLayer[data-season="spring"] span {
+      width: var(--sz, 9px);
+      height: calc(var(--sz, 9px) * 0.72);
+      border-radius: 65% 20% 65% 20%;
+      background: color-mix(in srgb, #e5a3b2 78%, var(--accent));
+      animation: seasonFallPetal var(--dur, 16s) linear var(--del, 0s) infinite;
+    }
+    [data-mode="dark"] #seasonalAmbientLayer[data-season="spring"] span {
+      background: color-mix(in srgb, #e59ab0 70%, #ffffff 10%);
+    }
+    #seasonalAmbientLayer[data-season="summer"] span {
+      top: var(--y, 50%);
+      width: var(--sz, 7px);
+      height: var(--sz, 7px);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(226, 179, 82, 0.92), rgba(226, 179, 82, 0));
+      animation: seasonDriftMote var(--dur, 11s) ease-in-out var(--del, 0s) infinite;
+    }
+    #seasonalAmbientLayer[data-season="autumn"] span {
+      width: var(--sz, 10px);
+      height: calc(var(--sz, 10px) * 0.58);
+      border-radius: 75% 15% 75% 15%;
+      background: color-mix(in srgb, #c96f43 75%, #b46914);
+      animation: seasonTumbleLeaf var(--dur, 18s) linear var(--del, 0s) infinite;
+    }
+    #seasonalAmbientLayer[data-season="winter"] span {
+      width: var(--sz, 4px);
+      height: var(--sz, 4px);
+      border-radius: 50%;
+      background: rgba(130, 167, 219, 0.8);
+      animation: seasonSnowDrift var(--dur, 14s) linear var(--del, 0s) infinite;
+    }
+    [data-mode="dark"] #seasonalAmbientLayer[data-season="winter"] span {
+      background: rgba(226, 236, 248, 0.85);
+    }
+    .is-tab-hidden #seasonalAmbientLayer span {
+      animation-play-state: paused !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #seasonalAmbientLayer, #seasonalAmbientLayer span {
+        animation: none !important;
+        display: none !important;
+      }
+      * {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+
     /* Header Gradient Presets */
     [data-gradient="solid"]         { --header-grad: none; }
     [data-gradient="subtle-accent"] { --header-grad: linear-gradient(90deg, var(--accent-soft), transparent 55%); }
@@ -97,6 +271,7 @@
       background-color: var(--bg);
       color: var(--text);
       min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       -webkit-font-smoothing: antialiased;
     }
@@ -120,7 +295,7 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Calm Editorial Sidebar */
+    /* Calm Editorial Sidebar (Desktop Rail / Mobile Slide-Over Drawer) */
     .sidebar {
       width: 244px;
       flex-shrink: 0;
@@ -133,7 +308,15 @@
       position: sticky;
       top: 0;
       height: 100vh;
+      height: 100dvh;
       overflow-y: auto;
+      z-index: 2;
+    }
+    .drawer-scroller, .drawer-sheet {
+      display: contents;
+    }
+    .btn.drawer-open-btn, .btn.drawer-close-btn {
+      display: none;
     }
     .brand {
       display: flex;
@@ -381,8 +564,9 @@
     }
     .appearance-trigger:hover { color: var(--text); border-color: var(--border-strong); }
     .appearance-popover {
-      width: 268px;
+      width: 276px;
       max-height: calc(100vh - 32px);
+      max-height: calc(100dvh - 32px);
       overflow-y: auto;
       padding: 14px;
       border-radius: 14px;
@@ -492,6 +676,9 @@
       margin: 0 auto;
       width: 100%;
       min-width: 0;
+      position: relative;
+      z-index: 1;
+      background: transparent;
     }
 
     /* Frameless Sticky Blurred Header */
@@ -751,6 +938,7 @@
       overflow-y: auto;
       overflow-x: hidden;
       padding-right: 3px;
+      padding-bottom: 10px;
       scrollbar-width: thin;
     }
     .card.is-dragging-placeholder {
@@ -854,7 +1042,449 @@
     body.is-resizing-ew, body.is-resizing-ew * { cursor: ew-resize !important; user-select: none !important; }
     body.is-resizing-ns, body.is-resizing-ns * { cursor: ns-resize !important; user-select: none !important; }
     body.is-resizing-nwse, body.is-resizing-nwse * { cursor: nwse-resize !important; user-select: none !important; }
+    /* Tactile Notion-Inspired Multi-View Schedule */
+    .sched-switcher {
+      display: inline-flex;
+      gap: 2px;
+      padding: 2px;
+      border-radius: 9px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .sched-switcher button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 150ms ease, color 150ms ease;
+    }
+    .sched-switcher button.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(28, 25, 23, 0.08);
+    }
+    .sched-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .sched-timeline-wrap {
+      position: relative;
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      gap: 6px;
+      padding: 4px 0;
+    }
+    .sched-hours {
+      position: relative;
+    }
+    .sched-hour-label {
+      position: absolute;
+      left: 0;
+      right: 4px;
+      text-align: right;
+      font-size: 10px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      transform: translateY(-6px);
+    }
+    .sched-rail {
+      position: relative;
+      border-left: 1px solid var(--border);
+      min-height: 260px;
+    }
+    .sched-hour-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      border-top: 1px dashed color-mix(in srgb, var(--border-strong) 70%, transparent);
+      pointer-events: none;
+    }
+    .sched-now-line {
+      position: absolute;
+      left: -4px;
+      right: 0;
+      height: 1.5px;
+      background: var(--danger);
+      z-index: 4;
+      pointer-events: none;
+    }
+    .sched-now-line::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: -3px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--danger);
+    }
+    .sched-tl-block {
+      position: absolute;
+      padding: 4px 7px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      border-left: 3.5px solid var(--accent);
+      background: color-mix(in srgb, var(--surface) 92%, var(--accent-soft));
+      font-size: 11.5px;
+      line-height: 1.25;
+      overflow: hidden;
+      z-index: 2;
+      transition: box-shadow 150ms ease, border-color 150ms ease;
+    }
+    .sched-tl-block:hover, .sched-tl-block:focus-within {
+      z-index: 5;
+      box-shadow: 0 3px 10px rgba(28, 25, 23, 0.12);
+      border-color: var(--border-strong);
+    }
+    .sched-tl-block.is-readonly {
+      background: color-mix(in srgb, var(--surface-2) 85%, rgba(26, 115, 232, 0.08));
+      border-left-color: #1A73E8;
+    }
+    .sched-tl-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .sched-tl-time {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .sched-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: var(--surface-2);
+      border-left: 3.5px solid var(--accent);
+      transition: background 150ms ease, border-color 150ms ease;
+    }
+    .sched-row.is-readonly {
+      border-left-color: #1A73E8;
+    }
+    .sched-row-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .sched-row-main {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px 8px;
+      font-size: 12.5px;
+    }
+    .sched-click-edit {
+      cursor: pointer;
+      border-radius: 5px;
+      padding: 1px 3px;
+      margin: -1px -3px;
+      transition: background 140ms ease;
+    }
+    .sched-click-edit:hover {
+      background: color-mix(in srgb, var(--text) 6%, transparent);
+    }
+    .sched-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 150ms ease;
+      flex-shrink: 0;
+    }
+    .sched-row:hover .sched-actions,
+    .sched-row:focus-within .sched-actions,
+    .sched-tl-block:hover .sched-actions,
+    .sched-tl-block:focus-within .sched-actions {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .sched-act-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 5px;
+      padding: 2px 5px;
+      font-size: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+      transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+    .sched-act-btn:hover {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .sched-details {
+      margin-top: 2px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .sched-details summary {
+      cursor: pointer;
+      font-size: 10.5px;
+      color: var(--muted);
+      user-select: none;
+    }
+    .sched-details textarea {
+      width: 100%;
+      margin-top: 5px;
+      min-height: 44px;
+      font-size: 11.5px;
+    }
+    .sched-inline-editor {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+      margin-top: 3px;
+    }
+    .sched-week-strip {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+    .sched-day-pill {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 7px 3px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+      font-variant-numeric: tabular-nums;
+      transition: border-color 140ms ease, background 140ms ease, transform 140ms ease;
+    }
+    .sched-day-pill:hover { border-color: var(--border-strong); }
+    .sched-day-pill.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+    .sched-day-dots {
+      display: flex;
+      gap: 2px;
+      min-height: 5px;
+      align-items: center;
+    }
+    .sched-day-dots i {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.65;
+      display: block;
+    }
+    .sched-empty-box {
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px dashed var(--border-strong);
+      background: var(--surface-2);
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .cmd-palette-wrap {
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .cmd-palette-results {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-top: 8px;
+      max-height: 180px;
+      overflow-y: auto;
+    }
+    .cmd-item {
+      border: 1px solid transparent;
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 6px 9px;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      text-align: left;
+      transition: background 140ms ease, border-color 140ms ease;
+    }
+    .cmd-item:hover, .cmd-item.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--text);
+    }
+    input[type="checkbox"] {
+      transition: transform 150ms ease;
+    }
+    input[type="checkbox"]:active {
+      transform: scale(0.88);
+    }
+    .item-row .item-text, .item-row .wrap-input {
+      transition: color 160ms ease, opacity 160ms ease;
+    }
+    @keyframes savePulse {
+      0%   { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ok) 45%, transparent); }
+      100% { box-shadow: 0 0 0 6px transparent; }
+    }
+    .just-saved {
+      animation: savePulse 420ms ease-out;
+    }
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    /* Mobile Drawer, Clean Stack Topbar & Touch Ergonomics */
+    @supports (animation-timeline: scroll()) {
+      @property --drawer-backdrop {
+        syntax: '<number>';
+        inherits: true;
+        initial-value: 0;
+      }
+      @keyframes fade-drawer-backdrop {
+        0%   { --drawer-backdrop: 1; }
+        100% { --drawer-backdrop: 0; }
+      }
+    }
     @media (max-width: 900px) {
+      .sidebar {
+        --drawer-width: min(280px, 82dvw);
+        --drawer-backdrop: 0;
+        position: fixed;
+        inset: 0;
+        width: auto;
+        height: auto;
+        max-width: none;
+        max-height: none;
+        margin: 0;
+        padding: 0;
+        background: transparent;
+        border: 0;
+        overflow: visible;
+        z-index: 90;
+      }
+      .sidebar[popover]:not(:popover-open) {
+        display: none;
+      }
+      .sidebar[popover]:popover-open {
+        display: block;
+      }
+      .sidebar::backdrop {
+        background: #000;
+        opacity: calc(var(--drawer-backdrop) * 0.45);
+      }
+      .drawer-scroller {
+        position: relative;
+        display: grid;
+        grid-template-columns: var(--drawer-width) 100%;
+        overflow-x: scroll;
+        overscroll-behavior: none;
+        scrollbar-width: none;
+        scroll-snap-type: x mandatory;
+        width: 100dvw;
+        height: 100svh;
+      }
+      .drawer-scroller::-webkit-scrollbar { display: none; }
+      .drawer-scroller::after {
+        content: '';
+        scroll-snap-align: end;
+        scroll-initial-target: nearest;
+      }
+      .drawer-sheet {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        height: 100svh;
+        padding: 16px 12px 14px;
+        background: var(--surface-2);
+        border-right: 1px solid var(--border);
+        overflow-y: auto;
+        scroll-snap-align: start;
+        scrollbar-width: none;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .drawer-scroller { scroll-behavior: smooth; }
+      }
+      @supports (animation-timeline: scroll()) {
+        .sidebar {
+          timeline-scope: --drawer-fade;
+          animation: fade-drawer-backdrop linear both;
+          animation-timeline: --drawer-fade;
+        }
+        .drawer-scroller {
+          scroll-timeline: --drawer-fade x;
+        }
+      }
+      .btn.drawer-open-btn, .btn.drawer-close-btn {
+        display: inline-flex;
+      }
+      .main {
+        padding: 0 14px 36px;
+        width: 100%;
+      }
+      .topbar {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding: 10px 0;
+      }
+      .date-nav {
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: nowrap;
+      }
+      .date-title {
+        font-size: clamp(16px, 4.2vw, 20px);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        margin: 0 2px;
+        flex: 1;
+        min-width: 0;
+      }
+      .topbar-right {
+        width: 100%;
+        flex-wrap: nowrap;
+        gap: 6px;
+      }
+      .search-input, .search-input:focus {
+        flex: 1;
+        width: auto;
+        min-width: 0;
+      }
+      #toggleGridBtn, #quickOrgBtn, #resetGridBtn, .drag-handle, .preset-group, .dim-stepper {
+        display: none !important;
+      }
       .today-grid {
         grid-template-columns: 1fr;
         grid-auto-rows: auto;
@@ -863,8 +1493,58 @@
       .today-grid > .card {
         grid-column: 1 / -1 !important;
         grid-row: auto !important;
+        container-type: inline-size;
+        overflow: visible;
+      }
+      .today-grid > .card .card-body {
+        overflow: visible;
+        padding-right: 0;
+        padding-bottom: 0;
       }
       .grid-backdrop, .grid-drop-preview, .resize-handle { display: none !important; }
+      [popover].appearance-popover {
+        position: fixed !important;
+        inset: auto 12px 12px 12px !important;
+        width: auto !important;
+        max-width: 380px !important;
+        margin: 0 auto !important;
+        max-height: calc(100dvh - 28px) !important;
+        position-area: none !important;
+      }
+      .floating-buddy, .floating-buddy[data-buddy-size="L"], .floating-buddy[data-buddy-size="XL"] {
+        max-width: calc(100dvw - 24px);
+        right: 12px;
+        bottom: 12px;
+      }
+      .bss-iframe-wrap {
+        height: calc(100dvh - 180px);
+        min-height: 420px;
+      }
+    }
+    @media (max-width: 480px) {
+      .main {
+        padding: 0 10px 28px;
+      }
+      .sched-week-strip {
+        gap: 3px;
+      }
+    }
+    @media (pointer: coarse) {
+      .sched-actions {
+        opacity: 1;
+        pointer-events: auto;
+      }
+    }
+    @media (pointer: coarse), (max-width: 640px) {
+      .nav button, .sidebar-quick-add, .btn:not(.btn-sm) {
+        min-height: 40px;
+      }
+      .btn-sm, .chip-btn, .pill-btn, .sched-switcher button, .sched-act-btn {
+        min-height: 36px;
+      }
+      input[type="text"], input[type="time"], input[type="date"], input[type="number"], select, textarea, .search-input {
+        font-size: 16px;
+      }
     }
     .agenda-tier-box {
       padding: 10px 12px;
@@ -1187,7 +1867,7 @@
 
     .section-view { display: none; }
     .section-view.active { display: block; }
-    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: var(--gap); }
+    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: var(--gap); }
     .chart-box { width: 100%; background: var(--surface-2); border-radius: 10px; padding: 10px 12px; }
     .affirmation {
       font-family: var(--font-serif);
@@ -1218,6 +1898,7 @@
       overflow: hidden;
       background: var(--surface);
       height: calc(100vh - 150px);
+      height: calc(100dvh - 150px);
       min-height: 540px;
     }
     .bss-iframe-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
@@ -1507,6 +2188,7 @@
       flex: 1;
     }
     .buddy-fullart-stage {
+      container-type: inline-size;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -1568,14 +2250,14 @@
     }
     .buddy-fullart-pre {
       margin: 2px 0 8px;
-      font-size: clamp(7.4px, 1.55cqi, 11.5px);
+      font-size: clamp(5.2px, 1.52cqi, 11.5px);
       line-height: 1.15;
       color: var(--accent);
       text-align: left;
       user-select: none;
     }
-    .buddy-fullart-pre[data-size="L"] { font-size: clamp(7px, 1.45cqi, 10.6px); line-height: 1.12; }
-    .buddy-fullart-pre[data-size="XL"] { font-size: clamp(6.6px, 1.38cqi, 9.8px); line-height: 1.1; }
+    .buddy-fullart-pre[data-size="L"] { font-size: clamp(5px, 1.44cqi, 10.6px); line-height: 1.12; }
+    .buddy-fullart-pre[data-size="XL"] { font-size: clamp(4.8px, 1.36cqi, 9.8px); line-height: 1.1; }
     .buddy-fullart-meta {
       display: flex;
       align-items: center;
@@ -1587,47 +2269,55 @@
   </style>
 </head>
 <body>
-  <aside class="sidebar">
-    <div class="brand">
-      <img class="brand-logo" src="/logo.svg" alt="BSS Logo" onerror="this.style.display='none'" />
-      <div>
-        <h1>BSS Life Planner</h1>
-        <span class="brand-sub">Quiet desk workspace</span>
+  <div id="seasonalAmbientLayer" aria-hidden="true" data-season="none"></div>
+  <aside class="sidebar" id="appSidebar" aria-label="Primary navigation">
+    <div class="drawer-scroller" id="drawerScroller">
+      <div class="drawer-sheet" id="drawerSheet">
+        <div class="brand">
+          <img class="brand-logo" src="/logo.svg" alt="BSS Logo" onerror="this.style.display='none'" />
+          <div style="flex:1;min-width:0;">
+            <h1>BSS Life Planner</h1>
+            <span class="brand-sub">Quiet desk workspace</span>
+          </div>
+          <button type="button" class="btn btn-sm btn-ghost btn-icon-only drawer-close-btn" id="drawerCloseBtn" aria-label="Close navigation menu">
+            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <button type="button" class="sidebar-quick-add" id="sidebarQuickAddBtn" title="Quick Add or Command Palette (Ctrl+K or /)">
+          <span style="display:inline-flex;align-items:center;gap:6px;">
+            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            Quick Add
+          </span>
+          <span class="kbd-hint">Ctrl+K</span>
+        </button>
+
+        <nav class="nav" id="mainNav">
+          <button class="active" data-view="today"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><span class="nav-label">Today</span></button>
+          <button data-view="habits"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><span class="nav-label">Habits &amp; Check-Ins</span></button>
+          <button data-view="meals"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/></svg><span class="nav-label">Meals &amp; Pantry</span></button>
+          <button data-view="goals"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><span class="nav-label">Goals &amp; Home</span></button>
+          <button data-view="collections"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span class="nav-label">Collections &amp; Trips</span></button>
+          <button data-view="bss"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span class="nav-label">BSS Study Sources</span></button>
+        </nav>
+
+        <div class="sidebar-buddy-card study-buddy-el" onclick="petBuddy()" title="Click to pet your study buddy">
+          <div class="sidebar-buddy-top">
+            <span class="sidebar-buddy-name" data-buddy-name>Study Buddy</span>
+            <span class="mascot-badge" id="mascotBadge" title="BSS Study Buddy - click to pet" role="button" tabindex="0">(=^.^=)</span>
+          </div>
+          <div class="sidebar-buddy-species" data-buddy-species>Kitten · M</div>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="status-box" id="syncStatus">
+            <span class="status-dot"></span><span>Saved locally</span>
+          </div>
+          <button type="button" class="appearance-trigger" id="appearanceTriggerBtn" popovertarget="appearancePopover" title="Appearance and data settings" aria-label="Appearance and data settings">
+            <svg class="ui-icon ui-icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
       </div>
-    </div>
-
-    <button type="button" class="sidebar-quick-add" id="sidebarQuickAddBtn" title="Quick Add (Ctrl+K)">
-      <span style="display:inline-flex;align-items:center;gap:6px;">
-        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-        Quick Add
-      </span>
-      <span class="kbd-hint">Ctrl+K</span>
-    </button>
-
-    <nav class="nav" id="mainNav">
-      <button class="active" data-view="today"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><span class="nav-label">Today</span></button>
-      <button data-view="habits"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><span class="nav-label">Habits &amp; Check-Ins</span></button>
-      <button data-view="meals"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/></svg><span class="nav-label">Meals &amp; Pantry</span></button>
-      <button data-view="goals"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><span class="nav-label">Goals &amp; Home</span></button>
-      <button data-view="collections"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span class="nav-label">Collections &amp; Trips</span></button>
-      <button data-view="bss"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span class="nav-label">BSS Study Sources</span></button>
-    </nav>
-
-    <div class="sidebar-buddy-card study-buddy-el" onclick="petBuddy()" title="Click to pet your study buddy">
-      <div class="sidebar-buddy-top">
-        <span class="sidebar-buddy-name" data-buddy-name>Study Buddy</span>
-        <span class="mascot-badge" id="mascotBadge" title="BSS Study Buddy - click to pet" role="button" tabindex="0">(=^.^=)</span>
-      </div>
-      <div class="sidebar-buddy-species" data-buddy-species>Kitten · M</div>
-    </div>
-
-    <div class="sidebar-footer">
-      <div class="status-box" id="syncStatus">
-        <span class="status-dot"></span><span>Saved locally</span>
-      </div>
-      <button type="button" class="appearance-trigger" popovertarget="appearancePopover" title="Appearance and data settings" aria-label="Appearance and data settings">
-        <svg class="ui-icon ui-icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
-      </button>
     </div>
   </aside>
 
@@ -1647,6 +2337,24 @@
       </div>
     </div>
     <div class="popover-section">
+      <div class="sidebar-label">Seasonal Presets</div>
+      <div class="grid-2">
+        <button type="button" class="pill-btn" data-season-btn="spring">Spring</button>
+        <button type="button" class="pill-btn" data-season-btn="summer">Summer</button>
+        <button type="button" class="pill-btn" data-season-btn="autumn">Autumn</button>
+        <button type="button" class="pill-btn" data-season-btn="winter">Winter</button>
+      </div>
+      <label for="seasonAutoToggle" style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);padding:2px 2px 0;cursor:pointer;">
+        <input type="checkbox" id="seasonAutoToggle" name="seasonAutoToggle" /> Auto by Date
+      </label>
+      <div class="sidebar-label" style="margin-top:4px;">Ambient Motion</div>
+      <div class="grid-3" role="group" aria-label="Ambient motion level">
+        <button type="button" class="pill-btn" data-motion-btn="off">Off</button>
+        <button type="button" class="pill-btn" data-motion-btn="subtle">Subtle</button>
+        <button type="button" class="pill-btn" data-motion-btn="full">Full</button>
+      </div>
+    </div>
+    <div class="popover-section">
       <div class="sidebar-label">Paper Texture</div>
       <div class="grid-2">
         <button type="button" class="pill-btn" data-paper-btn="plain">Plain</button>
@@ -1660,14 +2368,14 @@
         <button type="button" class="pill-btn" data-density-btn="standard">Std</button>
         <button type="button" class="pill-btn" data-density-btn="spacious">Wide</button>
       </div>
-      <select id="gradientSelect" aria-label="Header Tint" style="margin-top:4px;">
+      <select id="gradientSelect" name="gradientSelect" aria-label="Header Tint" style="margin-top:4px;">
         <option value="solid">Header: Solid</option>
         <option value="subtle-accent">Header: Subtle Accent</option>
         <option value="ocean-mist">Header: Ocean Mist</option>
         <option value="warm-dusk">Header: Warm Dusk</option>
       </select>
-      <label style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);padding:3px 2px 0;cursor:pointer;">
-        <input type="checkbox" id="mascotToggle" checked /> Show Study Buddy
+      <label for="mascotToggle" style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);padding:3px 2px 0;cursor:pointer;">
+        <input type="checkbox" id="mascotToggle" name="mascotToggle" checked /> Show Study Buddy
       </label>
     </div>
     <div class="popover-section">
@@ -1678,21 +2386,24 @@
     </div>
   </div>
 
-  <main class="main">
+  <main class="main" id="mainContent">
     <header class="topbar">
       <div class="date-nav">
-        <button class="btn btn-sm" id="prevDayBtn" title="Previous day" aria-label="Previous day">&larr;</button>
+        <button type="button" class="btn btn-sm btn-icon-only drawer-open-btn" id="drawerOpenBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="appSidebar">
+          <svg class="ui-icon ui-icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <button type="button" class="btn btn-sm" id="prevDayBtn" title="Previous day" aria-label="Previous day">&larr;</button>
         <h2 class="date-title" id="dateTitle">Mon, Dec 21, 2026</h2>
-        <button class="btn btn-sm" id="nextDayBtn" title="Next day" aria-label="Next day">&rarr;</button>
-        <button class="btn btn-sm btn-ghost" id="todayBtn">Today</button>
+        <button type="button" class="btn btn-sm" id="nextDayBtn" title="Next day" aria-label="Next day">&rarr;</button>
+        <button type="button" class="btn btn-sm btn-ghost" id="todayBtn">Today</button>
       </div>
       <div class="topbar-right">
-        <input class="search-input" id="globalSearch" type="text" placeholder="Search tasks, notes, recipes..." />
-        <button class="btn btn-sm" id="toggleGridBtn" onclick="toggleGridOverlay()" title="Keep the fine 24-col grid lines visible while building">Show Grid</button>
-        <button class="btn btn-sm" id="quickOrgBtn" onclick="quickOrganizeGrid()" title="Pack all visible cards into top-left gaps while keeping their current sizes"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Organize</button>
-        <button class="btn btn-sm" id="resetGridBtn" onclick="resetGridLayout()" title="Reset modular grid positions and sizes">Reset Grid</button>
-        <button class="btn btn-sm" id="simRolloverBtn" title="Advance 1 day and roll over unfinished tasks">Rollover</button>
-        <button class="btn btn-primary btn-sm" id="quickAddBtn" title="Ctrl+K">+ Quick Add</button>
+        <input class="search-input" id="globalSearch" name="globalSearch" type="text" aria-label="Search tasks, notes, and recipes" placeholder="Search tasks, notes, recipes..." />
+        <button type="button" class="btn btn-sm" id="toggleGridBtn" onclick="toggleGridOverlay()" title="Keep the fine 24-col grid lines visible while building">Show Grid</button>
+        <button type="button" class="btn btn-sm" id="quickOrgBtn" onclick="quickOrganizeGrid()" title="Pack all visible cards into top-left gaps while keeping their current sizes"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Organize</button>
+        <button type="button" class="btn btn-sm" id="resetGridBtn" onclick="resetGridLayout()" title="Reset modular grid positions and sizes">Reset Grid</button>
+        <button type="button" class="btn btn-sm" id="simRolloverBtn" title="Advance 1 day and roll over unfinished tasks">Rollover</button>
+        <button type="button" class="btn btn-primary btn-sm" id="quickAddBtn" title="Ctrl+K or /">+ Add</button>
       </div>
     </header>
 
@@ -1756,7 +2467,7 @@
           </div>
           <div class="item-list" id="groceryList"></div>
           <form class="inline-form" id="addGroceryForm">
-            <input type="text" id="newGroceryInput" placeholder="Add grocery item..." required />
+            <input type="text" id="newGroceryInput" name="newGroceryInput" aria-label="New grocery item" placeholder="Add grocery item..." required />
             <button class="btn btn-primary btn-sm" type="submit">Add</button>
           </form>
         </div>
@@ -1798,12 +2509,12 @@
           </div>
           <div class="item-list" id="collectionsList"></div>
           <form class="inline-form" id="addCollectionForm">
-            <select id="colType">
+            <select id="colType" name="colType" aria-label="Collection category">
               <option value="BSS Study">BSS Study</option>
               <option value="Books">Books</option>
               <option value="Films">Films</option>
             </select>
-            <input type="text" id="colTitle" placeholder="Add title..." required />
+            <input type="text" id="colTitle" name="colTitle" aria-label="Collection item title" placeholder="Add title..." required />
             <button class="btn btn-primary btn-sm" type="submit">Add</button>
           </form>
         </div>
@@ -1812,7 +2523,7 @@
             <h3 class="card-title">Paper Notebook &amp; Brain Dump</h3>
             <span class="badge">Auto-saved</span>
           </div>
-          <textarea class="notebook-area" id="notebookArea" placeholder="Jot thoughts, lecture reminders, or quick brain dumps..."></textarea>
+          <textarea class="notebook-area" id="notebookArea" name="notebookArea" aria-label="Paper notebook and brain dump" placeholder="Jot thoughts, lecture reminders, or quick brain dumps..."></textarea>
         </div>
       </div>
       <div class="card" style="margin-top:16px;">
@@ -1845,26 +2556,30 @@
   <div class="modal-backdrop" id="quickAddModal">
     <div class="modal">
       <div class="card-header">
-        <h3 class="card-title">Global Quick Add</h3>
-        <button class="btn btn-sm" id="closeQuickAdd">&times;</button>
+        <h3 class="card-title">Quick Add &amp; Commands</h3>
+        <button type="button" class="btn btn-sm" id="closeQuickAdd" aria-label="Close Quick Add">&times;</button>
+      </div>
+      <div class="cmd-palette-wrap">
+        <input type="text" id="cmdPaletteInput" name="cmdPaletteInput" aria-label="Quick command or natural time block" placeholder="Try: 14:00-15:30 Thesis Writing #Study, or type a view/season..." style="width:100%;" autocomplete="off" />
+        <div class="cmd-palette-results" id="cmdPaletteResults" role="listbox" aria-label="Quick commands"></div>
       </div>
       <form id="quickAddForm" style="display:flex; flex-direction:column; gap:10px;">
-        <select id="qaType">
+        <select id="qaType" name="qaType" aria-label="Quick add item type">
           <option value="task">To-Do Task (for current date)</option>
           <option value="block">Time Block (for current date)</option>
           <option value="grocery">Grocery Item</option>
           <option value="note">Append to Brain Dump</option>
         </select>
-        <input type="text" id="qaText" placeholder="What needs to happen?" required />
+        <input type="text" id="qaText" name="qaText" aria-label="Item description" placeholder="What needs to happen?" required />
         <div style="display:flex; gap:8px;">
-          <select id="qaCat" style="flex:1;">
+          <select id="qaCat" name="qaCat" aria-label="Category" style="flex:1;">
             <option value="Study">Study (BSS)</option>
             <option value="Work">Work</option>
             <option value="Health">Health</option>
             <option value="Home">Home</option>
             <option value="Personal">Personal</option>
           </select>
-          <select id="qaRecur" style="flex:1;">
+          <select id="qaRecur" name="qaRecur" aria-label="Recurrence" style="flex:1;">
             <option value="none">One-off</option>
             <option value="daily">Daily</option>
             <option value="weekdays">Weekdays</option>
@@ -2396,8 +3111,11 @@
             body: JSON.stringify(state),
           });
           if (res.ok) {
-            document.getElementById('syncStatus').innerHTML =
-              '<span class="status-dot"></span><span>Saved locally</span>';
+            const syncEl = document.getElementById('syncStatus');
+            syncEl.innerHTML = '<span class="status-dot"></span><span>Saved locally</span>';
+            syncEl.classList.remove('just-saved');
+            void syncEl.offsetWidth;
+            syncEl.classList.add('just-saved');
             if (typeof triggerBuddy === 'function') triggerBuddy('sync', 'Saved locally', 700, true);
           }
         } catch (_) {
@@ -2427,6 +3145,7 @@
       document.querySelectorAll('[data-mode-btn]').forEach(el => el.classList.toggle('active', el.dataset.modeBtn === state.prefs.mode));
       document.querySelectorAll('[data-paper-btn]').forEach(el => el.classList.toggle('active', el.dataset.paperBtn === state.prefs.paper));
       document.querySelectorAll('[data-density-btn]').forEach(el => el.classList.toggle('active', el.dataset.densityBtn === (state.prefs.density || 'standard')));
+      if (typeof applySeasonPrefs === 'function') applySeasonPrefs();
     }
 
     function formatDateLabel(iso) {
@@ -2897,9 +3616,9 @@
             <div class="agenda-tier-box">
               <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
                 <div><strong>Now:</strong> ${esc(win.name)} · <span style="color:var(--muted);">${esc(win.mode)}</span></div>
-                <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;">
+                <label for="dailyEnergyInput" style="display:inline-flex;align-items:center;gap:6px;font-size:12px;">
                   <span>Energy Score:</span>
-                  <input type="number" min="0" max="100" value="${score}" style="width:64px;padding:3px 6px;" onchange="setDailyEnergyScore(this.value)" />
+                  <input type="number" id="dailyEnergyInput" name="dailyEnergyScore" min="0" max="100" value="${score}" style="width:64px;padding:3px 6px;" onchange="setDailyEnergyScore(this.value)" />
                 </label>
               </div>
               <div style="color:var(--muted);">${esc(tier.advice)}</div>
@@ -2970,46 +3689,38 @@
         },
 
         schedule: () => {
-          const gcal = state.gcalReadOnly[d] || [];
-          const blocks = (state.timeBlocks[d] || []).slice().sort((a, b) => a.start.localeCompare(b.start));
+          const gcal = (state.gcalReadOnly[d] || []).map((ev, idx) => ({
+            id: `gcal_${idx}`,
+            start: ev.time,
+            end: ev.end,
+            title: ev.title,
+            category: 'GCal',
+            calendar: ev.calendar,
+            notes: '',
+            readOnly: true,
+          }));
+          const rawBlocks = (state.timeBlocks[d] || []).map(b => ({ ...b, readOnly: false }));
+          const merged = [...gcal, ...rawBlocks].sort((a, b) => a.start.localeCompare(b.start) || a.end.localeCompare(b.end));
+          const viewMode = getSchedView();
           const card = document.createElement('div');
           card.className = 'card';
           card.innerHTML = `
             ${cardHeaderHtml('schedule', 'Schedule &amp; Time Blocks')}
-            <div class="builder-strip pop-wide-flex" style="margin-top:0;margin-bottom:8px;">
-              <span><strong>${gcal.length + blocks.length}</strong> blocks today</span>
-              <span class="badge badge-gcal">GCal</span>
-              <span class="badge">Study</span>
-              <span class="badge">Work</span>
-              <span class="badge">Health</span>
+            <div class="sched-top-bar">
+              <div class="sched-switcher" role="group" aria-label="Schedule view mode">
+                ${[['timeline','Timeline'],['list','List'],['week','Week']].map(([k, lbl]) => `
+                  <button type="button" class="${viewMode === k ? 'active' : ''}" onclick="setSchedView('${k}')">${lbl}</button>
+                `).join('')}
+              </div>
+              <span class="badge">${merged.length} block${merged.length === 1 ? '' : 's'}</span>
             </div>
-            <div class="item-list">
-              ${gcal.map(ev => `
-                <div class="item-row">
-                  <div class="cat-bar" style="background:#1A73E8"></div>
-                  <div class="item-main">
-                    <div><strong>${esc(ev.time)}-${esc(ev.end)}</strong> ${esc(ev.title)}</div>
-                    <div class="item-meta"><span class="badge badge-gcal">${esc(ev.calendar)}</span></div>
-                  </div>
-                </div>
-              `).join('')}
-              ${blocks.map(b => `
-                <div class="item-row">
-                  <div class="cat-bar" style="background:${CAT_COLORS[b.category] || 'var(--accent)'}"></div>
-                  <div class="item-main">
-                    <div><strong>${esc(b.start)}-${esc(b.end)}</strong> ${esc(b.title)}</div>
-                    <div class="item-meta"><span class="badge">${esc(b.category)}</span></div>
-                  </div>
-                  <button class="btn btn-sm btn-ghost" onclick="deleteBlock('${esc(b.id)}')">&times;</button>
-                </div>
-              `).join('')}
-              ${(!gcal.length && !blocks.length) ? '<div style="color:var(--muted);font-size:12.5px;">No blocks scheduled yet for this date.</div>' : ''}
-            </div>
+            ${viewMode === 'week' ? buildWeekStripHtml(d) : ''}
+            ${viewMode === 'timeline' ? buildTimelineHtml(merged, d) : buildSchedListHtml(merged)}
             <form class="inline-form" onsubmit="addBlock(event)">
-              <input type="time" id="blkStart" value="15:30" required />
-              <input type="time" id="blkEnd" value="16:30" required />
-              <input type="text" id="blkTitle" placeholder="Add time block..." required />
-              <select id="blkCat">
+              <input type="time" id="blkStart" name="blkStart" aria-label="Block start time" value="15:30" required />
+              <input type="time" id="blkEnd" name="blkEnd" aria-label="Block end time" value="16:30" required />
+              <input type="text" id="blkTitle" name="blkTitle" aria-label="Block title" placeholder="Add time block..." required />
+              <select id="blkCat" name="blkCat" aria-label="Block category">
                 <option>Study</option><option>Work</option><option>Health</option><option>Home</option><option>Personal</option>
               </select>
               <button class="btn btn-primary btn-sm" type="submit">Add</button>
@@ -3029,8 +3740,8 @@
             <div class="item-list">
               ${list.map((t, i) => `
                 <div class="item-row ${t.done ? 'done' : ''}">
-                  <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTop3(${i})" style="margin-top:2px;" />
-                  <textarea rows="1" class="wrap-input" placeholder="Priority #${i + 1}..." oninput="autoSizeInput(this)" onchange="editTop3(${i}, this.value)">${esc(t.text)}</textarea>
+                  <input type="checkbox" id="top3Done_${i}" name="top3Done_${i}" aria-label="Complete priority ${i + 1}" ${t.done ? 'checked' : ''} onchange="toggleTop3(${i})" style="margin-top:2px;" />
+                  <textarea rows="1" id="top3Text_${i}" name="top3Text_${i}" aria-label="Priority ${i + 1} text" class="wrap-input" placeholder="Priority #${i + 1}..." oninput="autoSizeInput(this)" onchange="editTop3(${i}, this.value)">${esc(t.text)}</textarea>
                 </div>
               `).join('')}
             </div>
@@ -3069,17 +3780,17 @@
             <div class="item-list">
               ${visible.map(t => `
                 <div class="item-row ${t.done ? 'done' : ''}">
-                  <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask('${esc(t.id)}')" />
+                  <input type="checkbox" id="taskDone_${esc(t.id)}" name="taskDone_${esc(t.id)}" aria-label="Complete task: ${esc(t.text)}" ${t.done ? 'checked' : ''} onchange="toggleTask('${esc(t.id)}')" />
                   <div class="item-main">
-                    <div class="item-text">${esc(t.text)}</div>
+                    <label for="taskDone_${esc(t.id)}" class="item-text" style="cursor:pointer;">${esc(t.text)}</label>
                     <div class="item-meta pop-md">
                       <span class="badge">${esc(t.category)}</span>
                       ${t.originalDate && t.originalDate < d ? `<span class="badge badge-warn">Rolled over from ${esc(t.originalDate)}</span>` : ''}
                       ${t.recur !== 'none' ? `<span class="badge badge-ok">Repeats ${esc(t.recur)}</span>` : ''}
                     </div>
                   </div>
-                  ${t.recur !== 'none' ? `<button class="btn btn-sm btn-ghost pop-md" onclick="skipTask('${esc(t.id)}')" title="Skip today only">Skip</button>` : ''}
-                  <button class="btn btn-sm btn-ghost" onclick="deleteTask('${esc(t.id)}')">&times;</button>
+                  ${t.recur !== 'none' ? `<button type="button" class="btn btn-sm btn-ghost pop-md" onclick="skipTask('${esc(t.id)}')" title="Skip today only">Skip</button>` : ''}
+                  <button type="button" class="btn btn-sm btn-ghost" aria-label="Delete task" onclick="deleteTask('${esc(t.id)}')">&times;</button>
                 </div>
               `).join('') || `
                 <div class="empty-cat-box">
@@ -3089,9 +3800,9 @@
               `}
             </div>
             <form class="inline-form" onsubmit="addTask(event)">
-              <input type="text" id="newTaskText" placeholder="Add to-do..." required />
-              <select id="newTaskCat" class="pop-md"><option>Study</option><option>Work</option><option>Health</option><option>Home</option><option>Personal</option></select>
-              <select id="newTaskRecur" class="pop-md"><option value="none">Once</option><option value="daily">Daily</option><option value="weekdays">Weekdays</option><option value="weekly">Weekly</option></select>
+              <input type="text" id="newTaskText" name="newTaskText" aria-label="New to-do task" placeholder="Add to-do..." required />
+              <select id="newTaskCat" name="newTaskCat" aria-label="Task category" class="pop-md"><option>Study</option><option>Work</option><option>Health</option><option>Home</option><option>Personal</option></select>
+              <select id="newTaskRecur" name="newTaskRecur" aria-label="Task recurrence" class="pop-md"><option value="none">Once</option><option value="daily">Daily</option><option value="weekdays">Weekdays</option><option value="weekly">Weekly</option></select>
               <button class="btn btn-primary btn-sm" type="submit">Add</button>
             </form>
           `;
@@ -3109,9 +3820,9 @@
                 const checked = h.dates.includes(d);
                 return `
                   <div class="item-row ${checked ? 'done' : ''}">
-                    <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleHabit('${esc(h.id)}', '${esc(d)}')" />
+                    <input type="checkbox" id="habitDone_${esc(h.id)}" name="habitDone_${esc(h.id)}" aria-label="Toggle habit: ${esc(h.name)}" ${checked ? 'checked' : ''} onchange="toggleHabit('${esc(h.id)}', '${esc(d)}')" />
                     <div class="item-main">
-                      <div class="item-text">${esc(h.name)}</div>
+                      <label for="habitDone_${esc(h.id)}" class="item-text" style="cursor:pointer;">${esc(h.name)}</label>
                       <div class="item-meta pop-md">
                         <span class="badge">${esc(h.cadence)}</span>
                         <span class="badge badge-ok">${esc(calcHabitStreak(h))}</span>
@@ -3234,7 +3945,7 @@
               ${[['none','None',''],['grad','Grad','grad'],['music','Music','headphones'],['leaf','Leaf','leaf'],['crown','Crown','crown']].map(([k, lbl, ic]) => `
                 <button class="chip-btn ${(b.hat || 'none') === k ? 'active' : ''}" onclick="setBuddyHat('${k}')">${ic ? svgIcon(ic, true) : ''}${lbl}</button>
               `).join('')}
-              <input type="text" value="${esc(b.name || 'Study Buddy')}" placeholder="Name buddy..." style="width:120px;padding:3px 7px;font-size:11.5px;margin-left:auto;" onchange="renameBuddy(this.value)" />
+              <input type="text" id="buddyNameInput" name="buddyNameInput" aria-label="Study buddy name" value="${esc(b.name || 'Study Buddy')}" placeholder="Name buddy..." style="width:120px;padding:3px 7px;font-size:11.5px;margin-left:auto;" onchange="renameBuddy(this.value)" />
             </div>
           `;
           return card;
@@ -3370,7 +4081,7 @@
                     </button>
                   `).join('')}
                 </div>
-                <input type="text" style="width:100%;margin-top:7px;" value="${esc(w.moodLabel)}" placeholder="Or type how your mood feels (e.g., Focused, Calm, Overwhelmed)..." onchange="setWellness('moodLabel', this.value.trim())" />
+                <input type="text" id="wellnessMoodInput" name="wellnessMoodInput" aria-label="Mood note" style="width:100%;margin-top:7px;" value="${esc(w.moodLabel)}" placeholder="Or type how your mood feels (e.g., Focused, Calm, Overwhelmed)..." onchange="setWellness('moodLabel', this.value.trim())" />
                 <div class="mood-chips pop-md pop-h-md">
                   ${MOOD_PRESETS.map(word => `<button class="chip-btn ${w.moodLabel === word ? 'active' : ''}" onclick="setWellness('moodLabel', '${word}')">${word}</button>`).join('')}
                 </div>
@@ -3380,10 +4091,10 @@
 
             <div class="meter-row pop-h-md"><span>Water (glasses)</span><div class="dot-picker">${waterDots}</div></div>
             <div class="meter-row pop-h-md">
-              <span>Sleep (hours)</span>
-              <input type="number" step="0.5" min="0" max="14" value="${w.sleep || ''}" placeholder="7.5" style="width:76px;" onchange="setWellness('sleep', Number(this.value))" />
+              <label for="wellnessSleepInput">Sleep (hours)</label>
+              <input type="number" id="wellnessSleepInput" name="wellnessSleepInput" aria-label="Sleep hours" step="0.5" min="0" max="14" value="${w.sleep || ''}" placeholder="7.5" style="width:76px;" onchange="setWellness('sleep', Number(this.value))" />
             </div>
-            <textarea class="pop-h-md" style="width:100%;margin-top:9px;min-height:60px;" placeholder="Evening reflection..." onchange="setWellness('reflection', this.value)">${esc(w.reflection)}</textarea>
+            <textarea id="wellnessReflection" name="wellnessReflection" aria-label="Evening reflection" class="pop-h-md" style="width:100%;margin-top:9px;min-height:60px;" placeholder="Evening reflection..." onchange="setWellness('reflection', this.value)">${esc(w.reflection)}</textarea>
           `;
           return card;
         },
@@ -3714,6 +4425,248 @@
     }
     initCardDragAndDrop();
 
+    // Multi-View Schedule Helpers (Timeline / List / Week, overlap lanes, inline edit)
+    const LS_SCHED_VIEW = 'bss_planner_sched_view_v1';
+    let editingBlockId = null;
+    function getSchedView() {
+      const v = localStorage.getItem(LS_SCHED_VIEW);
+      return (v === 'list' || v === 'week' || v === 'timeline') ? v : 'timeline';
+    }
+    window.setSchedView = function(mode) {
+      localStorage.setItem(LS_SCHED_VIEW, mode);
+      editingBlockId = null;
+      renderToday();
+    };
+    function parseMin(hhmm) {
+      const [h, m] = String(hhmm || '09:00').split(':').map(Number);
+      return (isNaN(h) ? 9 : h) * 60 + (isNaN(m) ? 0 : m);
+    }
+    function fmtMin(total) {
+      const clamped = Math.max(0, Math.min(23 * 60 + 59, Math.round(total)));
+      return `${String(Math.floor(clamped / 60)).padStart(2, '0')}:${String(clamped % 60).padStart(2, '0')}`;
+    }
+    function assignOverlapLanes(items) {
+      const enriched = items.map(ev => {
+        const s = parseMin(ev.start);
+        const e = Math.max(s + 15, parseMin(ev.end));
+        return { ...ev, _s: s, _e: e, _col: 0, _cols: 1 };
+      }).sort((a, b) => a._s - b._s || b._e - a._e);
+      let cluster = [];
+      let clusterEnd = -1;
+      const flushCluster = () => {
+        if (!cluster.length) return;
+        const laneEnds = [];
+        cluster.forEach(ev => {
+          let lane = laneEnds.findIndex(end => end <= ev._s);
+          if (lane === -1) { lane = laneEnds.length; laneEnds.push(ev._e); }
+          else laneEnds[lane] = ev._e;
+          ev._col = lane;
+        });
+        const total = Math.max(1, laneEnds.length);
+        cluster.forEach(ev => { ev._cols = total; });
+        cluster = [];
+        clusterEnd = -1;
+      };
+      enriched.forEach(ev => {
+        if (cluster.length && ev._s >= clusterEnd) flushCluster();
+        cluster.push(ev);
+        clusterEnd = Math.max(clusterEnd, ev._e);
+      });
+      flushCluster();
+      return enriched;
+    }
+    function blockActionsHtml(ev) {
+      if (ev.readOnly) return '<span class="badge badge-gcal" style="font-size:9.5px;">Read-only</span>';
+      const id = esc(ev.id);
+      return `
+        <span class="sched-actions">
+          <button type="button" class="sched-act-btn" onclick="startEditBlock('${id}')" title="Edit block">Edit</button>
+          <button type="button" class="sched-act-btn" onclick="shiftBlock('${id}', -30)" title="Shift 30 min earlier">-30m</button>
+          <button type="button" class="sched-act-btn" onclick="shiftBlock('${id}', 30)" title="Shift 30 min later">+30m</button>
+          <button type="button" class="sched-act-btn" onclick="duplicateBlock('${id}')" title="Duplicate block">Dup</button>
+          <button type="button" class="sched-act-btn" onclick="deleteBlock('${id}')" title="Delete block" aria-label="Delete block">&times;</button>
+        </span>
+      `;
+    }
+    function blockInlineEditorHtml(ev) {
+      const id = esc(ev.id);
+      const cats = ['Study', 'Work', 'Health', 'Home', 'Personal'];
+      return `
+        <div class="sched-inline-editor">
+          <input type="time" id="editBlkStart_${id}" name="editBlkStart_${id}" aria-label="Edit start time" value="${esc(ev.start)}" onkeydown="inlineBlockKey(event,'${id}')" style="width:94px;padding:3px 5px;" />
+          <input type="time" id="editBlkEnd_${id}" name="editBlkEnd_${id}" aria-label="Edit end time" value="${esc(ev.end)}" onkeydown="inlineBlockKey(event,'${id}')" style="width:94px;padding:3px 5px;" />
+          <input type="text" id="editBlkTitle_${id}" name="editBlkTitle_${id}" aria-label="Edit block title" value="${esc(ev.title)}" onkeydown="inlineBlockKey(event,'${id}')" style="flex:1;min-width:120px;padding:3px 7px;" />
+          <select id="editBlkCat_${id}" name="editBlkCat_${id}" aria-label="Edit block category" onkeydown="inlineBlockKey(event,'${id}')" style="padding:3px 6px;">
+            ${cats.map(c => `<option value="${c}" ${ev.category === c ? 'selected' : ''}>${c}</option>`).join('')}
+          </select>
+          <button type="button" class="btn btn-primary btn-sm" onclick="saveEditBlock('${id}')">Save</button>
+          <button type="button" class="btn btn-sm btn-ghost" onclick="cancelEditBlock()">Cancel</button>
+        </div>
+      `;
+    }
+    function buildWeekStripHtml(activeIso) {
+      const days = [];
+      for (let off = -3; off <= 3; off++) {
+        const iso = shiftDate(activeIso, off);
+        const cnt = (state.gcalReadOnly[iso] || []).length + (state.timeBlocks[iso] || []).length;
+        const dots = Array.from({ length: Math.min(4, cnt) }, () => '<i></i>').join('');
+        days.push(`
+          <button type="button" class="sched-day-pill ${iso === activeIso ? 'active' : ''}" onclick="jumpToDate('${iso}')" aria-label="Jump to ${iso} (${cnt} blocks)">
+            <span style="font-size:10px;opacity:0.8;">${dayShort(iso)}</span>
+            <strong style="font-size:13px;">${iso.slice(8)}</strong>
+            <span class="sched-day-dots">${dots}</span>
+          </button>
+        `);
+      }
+      return `<div class="sched-week-strip">${days.join('')}</div>`;
+    }
+    function buildEmptySchedHtml() {
+      return `
+        <div class="sched-empty-box">
+          <span>No blocks scheduled yet for this date.</span>
+          <button type="button" class="btn btn-sm" onclick="const el=document.getElementById('blkTitle'); if(el){el.focus();}">+ Add your first block</button>
+        </div>
+      `;
+    }
+    function buildSchedListHtml(merged) {
+      if (!merged.length) return buildEmptySchedHtml();
+      return `<div class="item-list">` + merged.map(ev => {
+        const id = esc(ev.id);
+        const color = ev.readOnly ? '#1A73E8' : (CAT_COLORS[ev.category] || 'var(--accent)');
+        const isEditing = !ev.readOnly && editingBlockId === ev.id;
+        return `
+          <div class="sched-row ${ev.readOnly ? 'is-readonly' : ''}" data-block-id="${id}" style="border-left-color:${color}">
+            ${isEditing ? blockInlineEditorHtml(ev) : `
+              <div class="sched-row-top">
+                <div class="sched-row-main">
+                  <strong class="tnum ${ev.readOnly ? '' : 'sched-click-edit'}" ${ev.readOnly ? '' : `onclick="startEditBlock('${id}')"`}>${esc(ev.start)}-${esc(ev.end)}</strong>
+                  <span class="${ev.readOnly ? '' : 'sched-click-edit'}" ${ev.readOnly ? '' : `onclick="startEditBlock('${id}')"`}>${esc(ev.title)}</span>
+                  <span class="badge ${ev.readOnly ? 'badge-gcal' : ''}">${esc(ev.readOnly ? ev.calendar : ev.category)}</span>
+                </div>
+                ${blockActionsHtml(ev)}
+              </div>
+              ${ev.readOnly ? '' : `
+                <details class="sched-details">
+                  <summary>${ev.notes ? 'Notes' : 'Add notes'}</summary>
+                  <textarea id="editBlkNote_${id}" name="editBlkNote_${id}" aria-label="Notes for ${esc(ev.title)}" placeholder="Optional block notes..." onchange="saveBlockNote('${id}', this.value)">${esc(ev.notes || '')}</textarea>
+                </details>
+              `}
+            `}
+          </div>
+        `;
+      }).join('') + `</div>`;
+    }
+    function buildTimelineHtml(merged, activeIso) {
+      if (!merged.length) return buildEmptySchedHtml();
+      const placed = assignOverlapLanes(merged);
+      const minH = Math.min(8, ...placed.map(ev => Math.floor(ev._s / 60)));
+      const maxH = Math.max(21, ...placed.map(ev => Math.ceil(ev._e / 60)));
+      const totalMins = Math.max(120, (maxH - minH) * 60);
+      const pxPerHour = 32;
+      const railH = (maxH - minH) * pxPerHour;
+      const hourTicks = [];
+      for (let h = minH; h <= maxH; h++) {
+        const top = (h - minH) * pxPerHour;
+        hourTicks.push({ h, top, lbl: `${String(h).padStart(2, '0')}:00` });
+      }
+      const now = new Date();
+      const nowMin = now.getHours() * 60 + now.getMinutes();
+      const showNow = nowMin >= minH * 60 && nowMin <= maxH * 60;
+      const nowTop = ((nowMin - minH * 60) / totalMins) * railH;
+      const editingEv = placed.find(ev => !ev.readOnly && ev.id === editingBlockId);
+      return `
+        ${editingEv ? `<div class="sched-row" style="margin-bottom:8px;">${blockInlineEditorHtml(editingEv)}</div>` : ''}
+        <div class="sched-timeline-wrap">
+          <div class="sched-hours" style="height:${railH}px;">
+            ${hourTicks.map(t => `<span class="sched-hour-label" style="top:${t.top}px;">${t.lbl}</span>`).join('')}
+          </div>
+          <div class="sched-rail" style="height:${railH}px;">
+            ${hourTicks.map(t => `<div class="sched-hour-line" style="top:${t.top}px;"></div>`).join('')}
+            ${showNow ? `<div class="sched-now-line" style="top:${nowTop}px;" title="Current time"></div>` : ''}
+            ${placed.map(ev => {
+              const id = esc(ev.id);
+              const top = ((ev._s - minH * 60) / totalMins) * railH;
+              const height = Math.max(26, ((ev._e - ev._s) / totalMins) * railH);
+              const widthPct = 100 / ev._cols;
+              const leftPct = ev._col * widthPct;
+              const color = ev.readOnly ? '#1A73E8' : (CAT_COLORS[ev.category] || 'var(--accent)');
+              return `
+                <div class="sched-tl-block ${ev.readOnly ? 'is-readonly' : ''}" data-block-id="${id}" style="top:${top}px;height:${height}px;left:calc(${leftPct}% + 2px);width:calc(${widthPct}% - 4px);border-left-color:${color};">
+                  <div class="sched-tl-head">
+                    <span class="sched-tl-time">${esc(ev.start)}-${esc(ev.end)}</span>
+                    ${blockActionsHtml(ev)}
+                  </div>
+                  <div class="${ev.readOnly ? '' : 'sched-click-edit'}" style="font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" ${ev.readOnly ? '' : `onclick="startEditBlock('${id}')"`} title="${esc(ev.title)}">${esc(ev.title)}</div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+    window.jumpToDate = function(iso) {
+      state.currentDate = iso;
+      editingBlockId = null;
+      saveState();
+      renderAll();
+    };
+    window.startEditBlock = function(id) {
+      editingBlockId = id;
+      renderToday();
+      const inp = document.getElementById(`editBlkTitle_${id}`);
+      if (inp) { inp.focus(); inp.select(); }
+    };
+    window.cancelEditBlock = function() {
+      editingBlockId = null;
+      renderToday();
+    };
+    window.inlineBlockKey = function(e, id) {
+      if (e.key === 'Enter') { e.preventDefault(); window.saveEditBlock(id); }
+      else if (e.key === 'Escape') { e.preventDefault(); window.cancelEditBlock(); }
+    };
+    window.saveEditBlock = function(id) {
+      const d = state.currentDate;
+      const list = state.timeBlocks[d] || [];
+      const b = list.find(x => x.id === id);
+      if (!b) return;
+      b.start = document.getElementById(`editBlkStart_${id}`).value || b.start;
+      b.end = document.getElementById(`editBlkEnd_${id}`).value || b.end;
+      const newTitle = document.getElementById(`editBlkTitle_${id}`).value.trim();
+      if (newTitle) b.title = newTitle;
+      b.category = document.getElementById(`editBlkCat_${id}`).value || b.category;
+      editingBlockId = null;
+      saveState();
+      renderToday();
+      showToast('Updated time block.');
+    };
+    window.saveBlockNote = function(id, val) {
+      const b = (state.timeBlocks[state.currentDate] || []).find(x => x.id === id);
+      if (!b) return;
+      b.notes = val.trim();
+      saveState();
+    };
+    window.shiftBlock = function(id, deltaMin) {
+      const b = (state.timeBlocks[state.currentDate] || []).find(x => x.id === id);
+      if (!b) return;
+      const dur = Math.max(15, parseMin(b.end) - parseMin(b.start));
+      const nextStart = Math.max(0, Math.min(23 * 60 + 30 - dur, parseMin(b.start) + deltaMin));
+      b.start = fmtMin(nextStart);
+      b.end = fmtMin(nextStart + dur);
+      saveState();
+      renderToday();
+    };
+    window.duplicateBlock = function(id) {
+      const d = state.currentDate;
+      const list = state.timeBlocks[d] || [];
+      const b = list.find(x => x.id === id);
+      if (!b) return;
+      const dur = Math.max(15, parseMin(b.end) - parseMin(b.start));
+      const ns = Math.min(23 * 60 + 45 - dur, parseMin(b.end));
+      list.push({ ...b, id: 'tb_' + Date.now(), start: fmtMin(ns), end: fmtMin(ns + dur) });
+      saveState();
+      renderToday();
+    };
+
     // Handlers
     window.addBlock = function(e) {
       e.preventDefault();
@@ -3732,6 +4685,7 @@
     window.deleteBlock = function(id) {
       const d = state.currentDate;
       state.timeBlocks[d] = (state.timeBlocks[d] || []).filter(b => b.id !== id);
+      if (editingBlockId === id) editingBlockId = null;
       saveState();
       renderToday();
     };
@@ -3976,8 +4930,8 @@
     function renderMeals() {
       document.getElementById('mealPlanList').innerHTML = Object.entries(state.meals).map(([day, dish]) => `
         <div class="item-row" style="align-items:center;">
-          <strong style="width:42px;">${esc(day)}</strong>
-          <input type="text" value="${esc(dish)}" style="flex:1;" onchange="updateMeal('${esc(day)}', this.value)" />
+          <label for="meal_${esc(day)}" style="width:42px;font-weight:700;">${esc(day)}</label>
+          <input type="text" id="meal_${esc(day)}" name="meal_${esc(day)}" aria-label="${esc(day)} dinner plan" value="${esc(dish)}" style="flex:1;" onchange="updateMeal('${esc(day)}', this.value)" />
         </div>
       `).join('');
 
@@ -4003,9 +4957,9 @@
 
       document.getElementById('groceryList').innerHTML = state.groceries.map(g => `
         <div class="item-row ${g.bought ? 'done' : ''}" style="align-items:center;">
-          <input type="checkbox" ${g.bought ? 'checked' : ''} onchange="toggleGrocery('${esc(g.id)}')" />
-          <span class="item-text" style="flex:1;">${esc(g.name)}</span>
-          <button class="btn btn-sm btn-ghost" onclick="deleteGrocery('${esc(g.id)}')">&times;</button>
+          <input type="checkbox" id="grocery_${esc(g.id)}" name="grocery_${esc(g.id)}" aria-label="Mark ${esc(g.name)} bought" ${g.bought ? 'checked' : ''} onchange="toggleGrocery('${esc(g.id)}')" />
+          <label for="grocery_${esc(g.id)}" class="item-text" style="flex:1;cursor:pointer;">${esc(g.name)}</label>
+          <button type="button" class="btn btn-sm btn-ghost" aria-label="Delete grocery item" onclick="deleteGrocery('${esc(g.id)}')">&times;</button>
         </div>
       `).join('') || '<div style="color:var(--muted);font-size:12.5px;">Grocery list is empty.</div>';
     }
@@ -4021,13 +4975,13 @@
       const r = state.recipes.find(x => x.id === id);
       if (!r) return;
       document.getElementById('recipeModalTitle').textContent = `Send "${r.name}" to Grocery`;
-      document.getElementById('recipeModalBody').innerHTML = r.ingredients.map(ing => {
+      document.getElementById('recipeModalBody').innerHTML = r.ingredients.map((ing, idx) => {
         const p = state.pantry.find(x => x.name.toLowerCase() === ing.toLowerCase());
         const status = p ? p.status : 'Not in Pantry';
         const checked = status !== 'In';
         return `
-          <label class="item-row" style="align-items:center;cursor:pointer;">
-            <input type="checkbox" data-rec-ing="${esc(ing)}" ${checked ? 'checked' : ''} />
+          <label for="recIng_${idx}" class="item-row" style="align-items:center;cursor:pointer;">
+            <input type="checkbox" id="recIng_${idx}" name="recIng_${idx}" data-rec-ing="${esc(ing)}" ${checked ? 'checked' : ''} />
             <span style="flex:1;">${esc(ing)}</span>
             <span class="badge ${status === 'In' ? 'badge-ok' : status === 'Low' ? 'badge-warn' : 'badge-danger'}">${esc(status)}</span>
           </label>
@@ -4066,7 +5020,7 @@
             <strong>${esc(g.title)}</strong>
             <span class="badge">${esc(g.area)} · ${g.pct}%</span>
           </div>
-          <input type="range" min="0" max="100" value="${g.pct}" style="width:100%;" oninput="updateGoalPct(${i}, Number(this.value))" />
+          <input type="range" id="goalPct_${i}" name="goalPct_${i}" aria-label="Progress for ${esc(g.title)}" min="0" max="100" value="${g.pct}" style="width:100%;" oninput="updateGoalPct(${i}, Number(this.value))" />
           <div style="font-size:12px;color:var(--muted);"><strong>Why:</strong> ${esc(g.why)}</div>
           <div style="font-size:12px;"><strong>Next step this week:</strong> ${esc(g.nextStep)} · <em>Target ${esc(g.target)}</em></div>
         </div>
@@ -4077,8 +5031,8 @@
         <div class="item-list">
           ${state.routines[k].map((r, i) => `
             <div class="item-row ${r.done ? 'done' : ''}">
-              <input type="checkbox" ${r.done ? 'checked' : ''} onchange="toggleRoutine('${k}', ${i})" />
-              <span class="item-text">${esc(r.text)}</span>
+              <input type="checkbox" id="routine_${k}_${i}" name="routine_${k}_${i}" aria-label="Complete ${k} routine: ${esc(r.text)}" ${r.done ? 'checked' : ''} onchange="toggleRoutine('${k}', ${i})" />
+              <label for="routine_${k}_${i}" class="item-text" style="cursor:pointer;">${esc(r.text)}</label>
             </div>
           `).join('')}
         </div>
@@ -4090,8 +5044,8 @@
           <div class="item-list">
             ${items.map((it, i) => `
               <div class="item-row ${it.done ? 'done' : ''}">
-                <input type="checkbox" ${it.done ? 'checked' : ''} onchange="toggleCleaning('${esc(freq)}', ${i})" />
-                <span class="item-text">${esc(it.text)}</span>
+                <input type="checkbox" id="clean_${esc(freq)}_${i}" name="clean_${esc(freq)}_${i}" aria-label="Complete cleaning task: ${esc(it.text)}" ${it.done ? 'checked' : ''} onchange="toggleCleaning('${esc(freq)}', ${i})" />
+                <label for="clean_${esc(freq)}_${i}" class="item-text" style="cursor:pointer;">${esc(it.text)}</label>
               </div>
             `).join('')}
           </div>
@@ -4135,8 +5089,8 @@
           <div class="item-list">
             ${state.trip.packing.map((p, i) => `
               <div class="item-row ${p.done ? 'done' : ''}">
-                <input type="checkbox" ${p.done ? 'checked' : ''} onchange="togglePack(${i})" />
-                <span class="item-text">${esc(p.text)}</span>
+                <input type="checkbox" id="pack_${i}" name="pack_${i}" aria-label="Pack item: ${esc(p.text)}" ${p.done ? 'checked' : ''} onchange="togglePack(${i})" />
+                <label for="pack_${i}" class="item-text" style="cursor:pointer;">${esc(p.text)}</label>
               </div>
             `).join('')}
           </div>
@@ -4158,17 +5112,246 @@
       }
     }
 
+    // Seasonal Presets & Pure HTML/CSS Ambient Layer (zero schema drift)
+    const LS_SEASON = 'bss_planner_season_v1';
+    const LS_SEASON_AUTO = 'bss_planner_season_auto_v1';
+    const LS_MOTION = 'bss_planner_motion_v1';
+    function getMeteorologicalSeason(isoDate) {
+      const m = Number((isoDate || DEFAULT_TODAY).split('-')[1]) || (new Date().getMonth() + 1);
+      if (m >= 3 && m <= 5) return 'spring';
+      if (m >= 6 && m <= 8) return 'summer';
+      if (m >= 9 && m <= 11) return 'autumn';
+      return 'winter';
+    }
+    function getSeasonPrefs() {
+      const auto = localStorage.getItem(LS_SEASON_AUTO) === '1';
+      const savedSeason = localStorage.getItem(LS_SEASON) || 'none';
+      const season = auto ? getMeteorologicalSeason(state.currentDate) : savedSeason;
+      const savedMotion = localStorage.getItem(LS_MOTION);
+      const motion = (savedMotion === 'off' || savedMotion === 'subtle' || savedMotion === 'full')
+        ? savedMotion
+        : (season !== 'none' ? 'subtle' : 'off');
+      return { season, auto, motion };
+    }
+    function renderSeasonalAmbient(season, motion) {
+      const layer = document.getElementById('seasonalAmbientLayer');
+      if (!layer) return;
+      layer.setAttribute('data-season', season);
+      const count = (season === 'none' || motion === 'off') ? 0 : (motion === 'full' ? 16 : 8);
+      if (layer.children.length === count && layer.dataset.renderedSeason === season) return;
+      layer.dataset.renderedSeason = season;
+      let html = '';
+      for (let i = 0; i < count; i++) {
+        const x = ((i * 19 + 7) % 94) + 3;
+        const y = ((i * 23 + 11) % 82) + 8;
+        const dur = season === 'summer' ? (9 + (i % 6) * 1.6) : (12 + (i % 7) * 2.1);
+        const del = -(i * 1.9);
+        const drift = (i % 2 === 0 ? 1 : -1) * (18 + (i % 5) * 9);
+        const sz = season === 'winter' ? (3 + (i % 3)) : (7 + (i % 4) * 1.5);
+        const op = motion === 'full' ? 0.56 : 0.36;
+        html += `<span style="--x:${x}%;--y:${y}%;--dur:${dur.toFixed(1)}s;--del:${del.toFixed(1)}s;--drift:${drift}px;--sz:${sz}px;--op:${op};"></span>`;
+      }
+      layer.innerHTML = html;
+    }
+    function applySeasonPrefs() {
+      const { season, auto, motion } = getSeasonPrefs();
+      document.documentElement.setAttribute('data-season', season);
+      document.querySelectorAll('[data-season-btn]').forEach(btn => btn.classList.toggle('active', btn.dataset.seasonBtn === season));
+      document.querySelectorAll('[data-motion-btn]').forEach(btn => btn.classList.toggle('active', btn.dataset.motionBtn === motion));
+      const autoEl = document.getElementById('seasonAutoToggle');
+      if (autoEl) autoEl.checked = auto;
+      renderSeasonalAmbient(season, motion);
+    }
+    window.setSeasonPreset = function(season) {
+      localStorage.setItem(LS_SEASON_AUTO, '0');
+      localStorage.setItem(LS_SEASON, season);
+      if (season !== 'none' && !localStorage.getItem(LS_MOTION)) {
+        localStorage.setItem(LS_MOTION, 'subtle');
+      } else if (season === 'none') {
+        localStorage.setItem(LS_MOTION, 'off');
+      }
+      applySeasonPrefs();
+    };
+    window.setAmbientMotion = function(motion) {
+      localStorage.setItem(LS_MOTION, motion);
+      applySeasonPrefs();
+    };
+
+    // Quick Command Palette helpers (natural block entry + view/theme/season commands)
+    function parseNaturalBlock(raw) {
+      const m = raw.trim().match(/^(\d{1,2}:\d{2})\s*(?:-|to)\s*(\d{1,2}:\d{2})\s+(.+?)(?:\s+#([A-Za-z]+))?$/i);
+      if (!m) return null;
+      const padT = t => { const [h, mn] = t.split(':'); return `${String(h).padStart(2, '0')}:${mn}`; };
+      const cats = { study: 'Study', work: 'Work', health: 'Health', home: 'Home', personal: 'Personal' };
+      const cat = m[4] ? (cats[m[4].toLowerCase()] || 'Study') : 'Study';
+      return { start: padT(m[1]), end: padT(m[2]), title: m[3].trim(), category: cat };
+    }
+    function getQuickCommands(query) {
+      const q = query.trim().toLowerCase();
+      const cmds = [];
+      const parsed = parseNaturalBlock(query);
+      if (parsed) {
+        cmds.push({
+          label: `Add block: ${parsed.start}-${parsed.end} ${parsed.title}`,
+          hint: `#${parsed.category}`,
+          run: () => {
+            if (!state.timeBlocks[state.currentDate]) state.timeBlocks[state.currentDate] = [];
+            state.timeBlocks[state.currentDate].push({ id: 'tb_' + Date.now(), ...parsed });
+            saveState(); renderAll();
+            showToast(`Added ${parsed.start}-${parsed.end} ${parsed.title}`);
+          }
+        });
+      }
+      const staticCmds = [
+        { label: 'View: Today Dashboard', hint: 'nav', run: () => switchView('today') },
+        { label: 'View: Habits & Check-Ins', hint: 'nav', run: () => switchView('habits') },
+        { label: 'View: Meals & Pantry', hint: 'nav', run: () => switchView('meals') },
+        { label: 'View: Goals & Home', hint: 'nav', run: () => switchView('goals') },
+        { label: 'View: Collections & Trips', hint: 'nav', run: () => switchView('collections') },
+        { label: 'View: BSS Study Sources', hint: 'nav', run: () => switchView('bss') },
+        { label: 'Jump to Today', hint: 'date', run: () => window.jumpToDate(DEFAULT_TODAY) },
+        { label: 'Toggle Light / Dark Mode', hint: 'theme', run: () => { state.prefs.mode = state.prefs.mode === 'dark' ? 'light' : 'dark'; saveState(); applyPrefs(); } },
+        { label: 'Schedule: Timeline View', hint: 'view', run: () => { window.setSchedView('timeline'); switchView('today'); } },
+        { label: 'Schedule: List View', hint: 'view', run: () => { window.setSchedView('list'); switchView('today'); } },
+        { label: 'Schedule: Week View', hint: 'view', run: () => { window.setSchedView('week'); switchView('today'); } },
+        { label: 'Season: Spring Blossom Mist', hint: 'season', run: () => window.setSeasonPreset('spring') },
+        { label: 'Season: Summer Sunlit Meadow', hint: 'season', run: () => window.setSeasonPreset('summer') },
+        { label: 'Season: Autumn Amber Hearth', hint: 'season', run: () => window.setSeasonPreset('autumn') },
+        { label: 'Season: Winter Frost & Ink', hint: 'season', run: () => window.setSeasonPreset('winter') },
+        { label: 'Season: None (Base Theme)', hint: 'season', run: () => window.setSeasonPreset('none') },
+      ];
+      staticCmds.forEach(c => {
+        if (!q || c.label.toLowerCase().includes(q) || c.hint.includes(q)) cmds.push(c);
+      });
+      return cmds.slice(0, 8);
+    }
+
+    // Slide-Over Navigation Drawer (reusing #appSidebar <= 900px)
+    function initMobileDrawer() {
+      const sidebar = document.getElementById('appSidebar');
+      const scroller = document.getElementById('drawerScroller');
+      const sheet = document.getElementById('drawerSheet');
+      const openBtn = document.getElementById('drawerOpenBtn');
+      const closeBtn = document.getElementById('drawerCloseBtn');
+      const mainEl = document.getElementById('mainContent');
+      const mq = window.matchMedia('(max-width: 900px)');
+      if (!sidebar || !scroller || !sheet || !openBtn || !mainEl) return;
+
+      const syncMode = () => {
+        if (mq.matches) {
+          sidebar.setAttribute('popover', 'manual');
+          sidebar.setAttribute('role', 'dialog');
+          sidebar.setAttribute('aria-label', 'Navigation menu');
+        } else {
+          if (sidebar.matches(':popover-open')) { try { sidebar.hidePopover(); } catch (_) {} }
+          sidebar.removeAttribute('popover');
+          sidebar.removeAttribute('role');
+          sidebar.removeAttribute('aria-modal');
+          mainEl.inert = false;
+          openBtn.setAttribute('aria-expanded', 'false');
+        }
+      };
+      syncMode();
+      mq.addEventListener('change', syncMode);
+
+      const closeDrawer = () => {
+        if (!mq.matches || !sidebar.hasAttribute('aria-modal')) return;
+        scroller.scrollTo({ left: scroller.offsetWidth, behavior: 'auto' });
+      };
+      const finishClose = () => {
+        if (!sidebar.hasAttribute('aria-modal')) return;
+        try { sidebar.hidePopover(); } catch (_) {}
+        mainEl.inert = false;
+        sidebar.removeAttribute('aria-modal');
+        openBtn.setAttribute('aria-expanded', 'false');
+        openBtn.focus();
+      };
+      const openDrawer = async () => {
+        if (!mq.matches) return;
+        const ap = document.getElementById('appearancePopover');
+        if (ap && ap.matches(':popover-open')) { try { ap.hidePopover(); } catch (_) {} }
+        try { sidebar.showPopover(); } catch (_) {}
+        mainEl.inert = true;
+        sidebar.setAttribute('aria-modal', 'true');
+        openBtn.setAttribute('aria-expanded', 'true');
+        if (!CSS.supports('scroll-initial-target', 'nearest')) {
+          scroller.scrollTo({ left: scroller.offsetWidth, behavior: 'instant' });
+          await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+        }
+        scroller.scrollTo({ left: 0, behavior: 'auto' });
+      };
+      if (!CSS.supports('animation-timeline: scroll()')) {
+        scroller.addEventListener('scroll', () => {
+          if (!sheet.offsetWidth) return;
+          const ratio = Math.max(0, Math.min(1, 1 - scroller.scrollLeft / sheet.offsetWidth));
+          sidebar.style.setProperty('--drawer-backdrop', ratio.toFixed(3));
+        }, { passive: true });
+      }
+      const obs = new IntersectionObserver((entries) => {
+        const entry = entries[entries.length - 1];
+        if (!entry) return;
+        if (entry.intersectionRatio < 0.05) finishClose();
+      }, { root: sidebar, threshold: [0.02, 0.98] });
+      obs.observe(sheet);
+
+      openBtn.addEventListener('click', openDrawer);
+      if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+      sidebar.addEventListener('click', (e) => {
+        if (mq.matches && !sheet.contains(e.target)) closeDrawer();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && sidebar.hasAttribute('aria-modal')) closeDrawer();
+      });
+      const apTrigger = document.getElementById('appearanceTriggerBtn');
+      if (apTrigger) {
+        apTrigger.addEventListener('click', () => {
+          if (mq.matches && sidebar.hasAttribute('aria-modal')) closeDrawer();
+        });
+      }
+      document.querySelectorAll('#mainNav button').forEach(btn => {
+        btn.addEventListener('click', () => { if (mq.matches) closeDrawer(); });
+      });
+      window._closeMobileDrawer = closeDrawer;
+    }
+
     function initControls() {
       const swWrap = document.getElementById('themeSwatches');
       swWrap.innerHTML = THEMES.map(t =>
-        `<button class="swatch" data-theme="${t.id}" title="${t.label}" style="background:${t.color}"></button>`
+        `<button type="button" class="swatch" data-theme="${t.id}" title="${t.label}" aria-label="${t.label} theme" style="background:${t.color}"></button>`
       ).join('');
       swWrap.addEventListener('click', (e) => {
         if (!e.target.dataset.theme) return;
         state.prefs.theme = e.target.dataset.theme;
+        // Clicking any base theme clears seasonal preset and turns off Auto by Date
+        localStorage.setItem(LS_SEASON_AUTO, '0');
+        localStorage.setItem(LS_SEASON, 'none');
+        localStorage.setItem(LS_MOTION, 'off');
         saveState();
         applyPrefs();
+        applySeasonPrefs();
       });
+
+      document.querySelectorAll('[data-season-btn]').forEach(btn => {
+        btn.addEventListener('click', () => window.setSeasonPreset(btn.dataset.seasonBtn));
+      });
+      const seasonAutoEl = document.getElementById('seasonAutoToggle');
+      if (seasonAutoEl) {
+        seasonAutoEl.addEventListener('change', (e) => {
+          localStorage.setItem(LS_SEASON_AUTO, e.target.checked ? '1' : '0');
+          if (e.target.checked && !localStorage.getItem(LS_MOTION)) {
+            localStorage.setItem(LS_MOTION, 'subtle');
+          }
+          applySeasonPrefs();
+        });
+      }
+      document.querySelectorAll('[data-motion-btn]').forEach(btn => {
+        btn.addEventListener('click', () => window.setAmbientMotion(btn.dataset.motionBtn));
+      });
+      document.addEventListener('visibilitychange', () => {
+        document.documentElement.classList.toggle('is-tab-hidden', document.visibilityState === 'hidden');
+      });
+      applySeasonPrefs();
+      initMobileDrawer();
 
       document.querySelectorAll('[data-mode-btn]').forEach(btn => {
         btn.addEventListener('click', () => { state.prefs.mode = btn.dataset.modeBtn; saveState(); applyPrefs(); });
@@ -4263,9 +5446,47 @@
 
       const qaModal = document.getElementById('quickAddModal');
       const recModal = document.getElementById('recipeModal');
-      document.getElementById('quickAddBtn').onclick = () => { qaModal.classList.add('open'); document.getElementById('qaText').focus(); };
+      const cmdInp = document.getElementById('cmdPaletteInput');
+      const cmdList = document.getElementById('cmdPaletteResults');
+      let cmdMatches = [];
+      const renderCmdList = () => {
+        if (!cmdInp || !cmdList) return;
+        cmdMatches = getQuickCommands(cmdInp.value || '');
+        cmdList.innerHTML = cmdMatches.map((c, idx) =>
+          `<button type="button" class="cmd-item ${idx === 0 ? 'selected' : ''}" role="option" aria-selected="${idx === 0 ? 'true' : 'false'}" data-cmd-idx="${idx}"><span>${esc(c.label)}</span><span class="badge">${esc(c.hint)}</span></button>`
+        ).join('');
+      };
+      if (cmdInp && cmdList) {
+        cmdInp.addEventListener('input', renderCmdList);
+        cmdInp.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' && cmdMatches.length) {
+            e.preventDefault();
+            cmdMatches[0].run();
+            cmdInp.value = '';
+            qaModal.classList.remove('open');
+          }
+        });
+        cmdList.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-cmd-idx]');
+          if (!btn) return;
+          const cmd = cmdMatches[Number(btn.dataset.cmdIdx)];
+          if (cmd) {
+            cmd.run();
+            cmdInp.value = '';
+            qaModal.classList.remove('open');
+          }
+        });
+      }
+      const openQuickPalette = () => {
+        if (window._closeMobileDrawer) window._closeMobileDrawer();
+        qaModal.classList.add('open');
+        renderCmdList();
+        if (cmdInp) cmdInp.focus();
+        else document.getElementById('qaText').focus();
+      };
+      document.getElementById('quickAddBtn').onclick = openQuickPalette;
       const sideQaBtn = document.getElementById('sidebarQuickAddBtn');
-      if (sideQaBtn) sideQaBtn.onclick = () => { qaModal.classList.add('open'); document.getElementById('qaText').focus(); };
+      if (sideQaBtn) sideQaBtn.onclick = openQuickPalette;
       document.getElementById('closeQuickAdd').onclick = () => qaModal.classList.remove('open');
       document.getElementById('cancelQuickAdd').onclick = () => qaModal.classList.remove('open');
       document.getElementById('closeRecipeModal').onclick = () => recModal.classList.remove('open');
@@ -4278,8 +5499,13 @@
         if (e.key === 'Escape') { qaModal.classList.remove('open'); recModal.classList.remove('open'); }
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
           e.preventDefault();
-          qaModal.classList.add('open');
-          document.getElementById('qaText').focus();
+          openQuickPalette();
+        }
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+        const isEditable = tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable);
+        if (e.key === '/' && !isEditable && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          e.preventDefault();
+          openQuickPalette();
         }
       });
 
