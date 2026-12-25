@@ -94,16 +94,135 @@ Every buddy in `buddies.js` is built to a strict pure-ASCII rendering contract:
 <table>
   <thead><tr><th>Family</th><th>Medium (M)</th><th>Large (L)</th><th>Extra Large (XL)</th></tr></thead>
   <tbody>
-  <tr><td><b>Cat</b></td><td valign="top"><b>Kitten</b><pre></pre></td><td valign="top"><b>Tabby Cat</b><pre></pre></td><td valign="top"><b>Maine Coon</b><pre></pre></td></tr>
-  <tr><td><b>Fish</b></td><td valign="top"><b>Tiny Fish</b><pre></pre></td><td valign="top"><b>Koi Fish</b><pre></pre></td><td valign="top"><b>Great Shark</b><pre></pre></td></tr>
-  <tr><td><b>Dog</b></td><td valign="top"><b>Puppy</b><pre></pre></td><td valign="top"><b>Husky</b><pre></pre></td><td valign="top"><b>Big Shepherd</b><pre></pre></td></tr>
-  <tr><td><b>Amphibian</b></td><td valign="top"><b>Pond Frog</b><pre></pre></td><td valign="top"><b>Salamander</b><pre></pre></td><td valign="top"><b>Axolotl</b><pre></pre></td></tr>
-  <tr><td><b>Reptile</b></td><td valign="top"><b>Desk Gecko</b><pre></pre></td><td valign="top"><b>Box Turtle</b><pre></pre></td><td valign="top"><b>Elder Dragon</b><pre></pre></td></tr>
-  <tr><td><b>Bug</b></td><td valign="top"><b>Cute Pill Bug</b><pre></pre></td><td valign="top"><b>Bumblebee</b><pre></pre></td><td valign="top"><b>Luna Moth</b><pre></pre></td></tr>
-  <tr><td><b>Bird</b></td><td valign="top"><b>Round Robin</b><pre></pre></td><td valign="top"><b>Barn Owl</b><pre></pre></td><td valign="top"><b>Great Raven</b><pre></pre></td></tr>
-  <tr><td><b>Rodent</b></td><td valign="top"><b>Hamster</b><pre></pre></td><td valign="top"><b>Red Squirrel</b><pre></pre></td><td valign="top"><b>Giant Bunny</b><pre></pre></td></tr>
-  <tr><td><b>Marine</b></td><td valign="top"><b>Baby Jelly</b><pre></pre></td><td valign="top"><b>Manta Ray</b><pre></pre></td><td valign="top"><b>Gentle Whale</b><pre></pre></td></tr>
-  <tr><td><b>Woodland</b></td><td valign="top"><b>Hedgehog</b><pre></pre></td><td valign="top"><b>Red Fox</b><pre></pre></td><td valign="top"><b>Crowned Stag</b><pre></pre></td></tr>
+  <tr><td><b>Cat</b></td><td valign="top"><b>Kitten</b><pre>    /\_/\
+   ( o.o )
+    &gt; ^ &lt;   _
+   (  _  )_/ )
+    '-''-'--'</pre></td><td valign="top"><b>Tabby Cat</b><pre>     /\___/\
+    (=o . o=)   ~
+     \ =^= /   (
+     /  ~  \   )
+    (__/_\__)_/</pre></td><td valign="top"><b>Maine Coon</b><pre>      ^/\___/\^
+      (=o . o=)   ~~
+     ~(  =^=  )~ / )
+     /(       )\( (
+      (__/ \__)--'</pre></td></tr>
+  <tr><td><b>Fish</b></td><td valign="top"><b>Tiny Fish</b><pre>    o   ___
+      .'   '.
+   &gt;&lt;((   o  &gt;
+      '._  _'
+         `'</pre></td><td valign="top"><b>Koi Fish</b><pre>      o   ~.__.
+   |\  .-'  o  '-.
+   &gt;X=&lt;   ~   •  o&gt;
+   |/  '-.     .-'
+         '~---'</pre></td><td valign="top"><b>Great Shark</b><pre>          /|
+   |\   _/ |_____
+   &gt; \-'  )))  o '-.
+   &gt; /-.  )))  vvvv&gt;
+   |/   '--|_____.-'</pre></td></tr>
+  <tr><td><b>Dog</b></td><td valign="top"><b>Puppy</b><pre>     .--.____.--.
+    (   o    o   )
+     \    ()    /
+     /  '----'  \_
+    (__/      \__)</pre></td><td valign="top"><b>Husky</b><pre>     /\____/\
+    (  o  o  )   _
+     \  /\  /  _( )
+     / (__) \ /__/
+    (__/  \__)</pre></td><td valign="top"><b>Big Shepherd</b><pre>     /\ /\
+    ( o.o )________  _
+     \ o /         \/ )
+      |  \________/  '
+      |_| |      |_|</pre></td></tr>
+  <tr><td><b>Amphibian</b></td><td valign="top"><b>Pond Frog</b><pre>      @..@
+     (----)
+    ( &gt;__&lt; )
+    ^^ ~~ ^^
+   .--------.</pre></td><td valign="top"><b>Salamander</b><pre>       .--.
+      ( o.o )
+    _/'  •  '-----.
+   (___  •   •  ___)~
+      'w'   'w'</pre></td><td valign="top"><b>Axolotl</b><pre>     \  .--.  /
+    &gt;-=( o o )=-&lt;
+     /  '---'  \   ___
+    (   (   )   )_/  _)
+     'w'     'w'--''</pre></td></tr>
+  <tr><td><b>Reptile</b></td><td valign="top"><b>Desk Gecko</b><pre>      .--.
+     ( o.o )
+     /'  '----.
+    (___------')~
+     'w'   'w'</pre></td><td valign="top"><b>Box Turtle</b><pre>       .---.      *
+     .' /_\ '.  ~
+    /  |___|  \.-.
+   (_/=======\_(o )
+     (_)   (_) '--'</pre></td><td valign="top"><b>Elder Dragon</b><pre>    /\   /\__/\/\   /\
+   /  \=(  o  o  )=/  \
+   \  /\ \__vv__/ /\  /
+    \/  \ (    ) /  \/~
+        (__/  \__)--&gt;</pre></td></tr>
+  <tr><td><b>Bug</b></td><td valign="top"><b>Cute Pill Bug</b><pre>      .---.
+    .' ) ) '.
+   ( o ) ) ) )
+    '-._)_._)'
+      / / \ \</pre></td><td valign="top"><b>Bumblebee</b><pre>     (  ) (  )
+    __\/___\/__
+   ( o  | | |  )&gt;
+    '---'_'_'--'
+      .  .  .</pre></td><td valign="top"><b>Luna Moth</b><pre>    .---.  \ /  .---.
+   (  o  ).(o).(  o  )
+    '.  (  ) (  )  .'
+      )  \/   \/  (
+     '~'         '~'</pre></td></tr>
+  <tr><td><b>Bird</b></td><td valign="top"><b>Round Robin</b><pre>       .--.
+      ( o  &gt;
+     /(    )\
+    ---"--"---</pre></td><td valign="top"><b>Barn Owl</b><pre>     /^\___/^\
+    ( (o) (o) )
+   /(   \v/   )\
+    \  '---'  /
+   ---"--"--"--</pre></td><td valign="top"><b>Great Raven</b><pre>       .--.
+      ( o  )===
+     /(    )\
+    (_ \   | )
+    ---"--"----</pre></td></tr>
+  <tr><td><b>Rodent</b></td><td valign="top"><b>Hamster</b><pre>     (\___/)
+    ( o . o )
+    (  &gt;w&lt;  )
+     '-----'
+      "   "</pre></td><td valign="top"><b>Red Squirrel</b><pre>     (\_/)   .---.
+    ( o.o ) (     )
+    /&gt; w &lt;\  \   /
+    (     )__/  /
+     '---'-----'</pre></td><td valign="top"><b>Giant Bunny</b><pre>      (\   /)
+      ( \ / )
+     (  o.o  )  _
+     /   w   \ (_)
+    (___/ \___)</pre></td></tr>
+  <tr><td><b>Marine</b></td><td valign="top"><b>Baby Jelly</b><pre>      .---.
+     / o o \
+    (_______)
+     ~ ) ( ~
+     ) ~ ~ (</pre></td><td valign="top"><b>Manta Ray</b><pre>          .-.
+    _..--' o '--.._
+   &lt;     (   )     &gt;
+     '--..___..--' \
+                    '~</pre></td><td valign="top"><b>Gentle Whale</b><pre>        .  :  .
+      .-------.     /\
+    .'  o      '---/ /
+   (   ___        _ (
+    '------------' '-\</pre></td></tr>
+  <tr><td><b>Woodland</b></td><td valign="top"><b>Hedgehog</b><pre>      ^ ^ ^ ^
+    .'^ ^ ^ ^'.
+   ( o  ^ ^ ^  )
+    '-._)___)_)'
+      "     "</pre></td><td valign="top"><b>Red Fox</b><pre>     /\___/\
+    (  o.o  )  __
+     \  v  /  / _)
+     /     \_/ /
+    (__/_\____/</pre></td><td valign="top"><b>Crowned Stag</b><pre>    \_/   \_/
+     \ \_/ /
+      (o o)________
+       \v/         \)
+       |_| |      |_|</pre></td></tr>
   </tbody>
 </table>
 

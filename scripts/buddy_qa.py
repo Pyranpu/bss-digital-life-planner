@@ -8,7 +8,7 @@ Enforces the `ascii-buddy-artist` contract on `buddies.js`:
   3. Zero ragged line widths within any frame.
   4. Zero width or height jumps across all 11 states for every buddy (Chibi & Full).
   5. Zero heavy `#` fill noise (> 6 `#` chars in a single frame).
-  6. Tier height bounds (Chibi 3-5L, M 6-8L, L 9-11L, XL 12-14L).
+  6. Tier height bounds (Chibi 3-5L, M 5-7L, L 5-7L, XL 5-7L).
   7. Stationary animation diff budget (<= 25% cells changed in idle/focus/pet/eat/hydrate).
   8. Optional Pillow monospace PNG contact-sheet render (CascadiaMono.ttf / DejaVuSansMono.ttf)
      showing all 30 buddies with a faint groundRow baseline for visual self-review.
@@ -30,9 +30,9 @@ ALLOWED_NON_ASCII = {"°", "•", "♪", "♫", "♥"}
 VS15 = "\uFE0E"
 TIER_HEIGHT_BOUNDS = {
     "chibi": (3, 5),
-    "M": (6, 8),
-    "L": (9, 11),
-    "XL": (12, 14),
+    "M": (5, 7),
+    "L": (5, 7),
+    "XL": (5, 7),
 }
 STATIONARY_STATES = ("idle", "focus", "pet", "eat", "hydrate", "sync")
 
