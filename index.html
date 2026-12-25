@@ -2747,8 +2747,7 @@
           floating: false,
           activeId: 'cat_M',
           unlocked: ['cat_M'],
-          eggXp: 0,
-          extraXp: 0,
+          xp: 0,
           dailyXpByDate: {},
           xpClaimed: {},
           dailySourceCounts: {},
@@ -3844,16 +3843,14 @@
         },
 
         studyBuddy: () => {
-          const b = typeof ensureBuddyState === 'function' ? ensureBuddyState() : (state.buddy || { name: 'Study Buddy', pets: 0, treats: 0, bond: 3, hat: 'none', floating: false, activeId: 'cat_M', unlocked: ['cat_M'], eggXp: 0, extraXp: 0, dailyXpByDate: {}, browseType: 'cat', shopOpen: true });
+          const b = typeof ensureBuddyState === 'function' ? ensureBuddyState() : (state.buddy || { name: 'Study Buddy', pets: 0, treats: 0, bond: 3, hat: 'none', floating: false, activeId: 'cat_M', unlocked: ['cat_M'], xp: 0, browseType: 'cat', shopOpen: true });
           const cur = typeof getActiveBuddy === 'function' ? getActiveBuddy() : null;
           const catalog = typeof getBuddyCatalog === 'function' ? getBuddyCatalog() : [];
           const types = Array.isArray(window.BUDDY_TYPES) ? window.BUDDY_TYPES : [];
           const hearts = '♥'.repeat(Math.min(5, Math.max(1, Math.floor(b.bond || 3))));
-          const todayEgg = (b.dailyXpByDate && b.dailyXpByDate[d]) || 0;
-          const eggXp = b.eggXp || 0;
-          const extraXp = b.extraXp || 0;
-          const eggPct = Math.min(100, Math.round((eggXp / 100) * 100));
-          const eggReady = eggXp >= 100;
+          const xp = b.xp || 0;
+          const eggPct = Math.min(100, Math.round((xp / EGG_HATCH_COST) * 100));
+          const eggReady = xp >= EGG_HATCH_COST;
           const browseType = b.browseType || (cur ? cur.type : 'cat');
           const tierItems = catalog.filter(x => x.type === browseType);
           const card = document.createElement('div');
@@ -3875,28 +3872,26 @@
                 <pre class="buddy-egg-art" data-egg-art>${eggReady ? ' *___*\n / ! \\\n| (?) |\n \\___/' : '  ___ \n /   \\\n|  ?  |\n \\___/'}</pre>
                 <div class="buddy-xp-info">
                   <div class="buddy-xp-row">
-                    <strong>Mystery Buddy Egg</strong>
-                    <span><strong>${eggXp} / 100 XP</strong> ${eggReady ? '· READY!' : `(${100 - eggXp} left)`}</span>
+                    <strong>Study XP</strong>
+                    <span><strong>${xp} XP</strong> ${eggReady ? '· Egg Ready!' : `(${EGG_HATCH_COST - xp} to hatch)`}</span>
                   </div>
                   <div class="buddy-xp-track"><div class="buddy-xp-fill ${eggReady ? 'ready' : ''}" style="width:${eggPct}%;"></div></div>
                   <div class="buddy-xp-sub">
-                    <span>Daily Cap: <strong>${todayEgg}/100</strong></span>
-                    <span>Extra XP Bank: <strong>${extraXp} XP</strong></span>
+                    <span>Mystery Egg: <strong>${EGG_HATCH_COST} XP</strong></span>
                     <span>Pool: <strong>${Math.max(0, (catalog.length || 30) - b.unlocked.length)}</strong> unhatched</span>
                   </div>
                   <div class="buddy-xp-sub" style="font-size:10.5px;opacity:0.85;">
-                    <span>Focus +35 · Top 3 +25 · Task +20 · Habit +15 · Sip +10 · Cap overflow banks Extra XP</span>
+                    <span>Focus +1 XP/min · Task or Top 3 +20 XP · No daily caps or streaks</span>
                   </div>
                 </div>
               </div>
-              <button class="btn btn-sm ${eggReady ? 'btn-primary' : ''}" style="width:100%;" onclick="hatchMysteryEgg()" ${eggReady ? '' : 'disabled'} title="Hatch a random locked buddy from the pool">
+              <button class="btn btn-sm ${eggReady ? 'btn-primary' : ''}" style="width:100%;" onclick="hatchMysteryEgg()" ${eggReady ? '' : 'disabled'} title="Spend 100 Study XP to hatch a random locked buddy">
                 ${eggReady
-                  ? `${svgIcon('egg', true)}Hatch Random Buddy! (${Math.max(0, (catalog.length || 30) - b.unlocked.length)} locked left)`
-                  : `${svgIcon('egg', true)}Mystery Egg: ${100 - eggXp} XP to hatch · ${todayEgg >= 100 ? 'Daily cap hit (overflow -> Extra XP)' : `${100 - todayEgg} Egg XP left today`}`}
+                  ? `${svgIcon('egg', true)}Hatch Random Buddy (${EGG_HATCH_COST} XP · ${Math.max(0, (catalog.length || 30) - b.unlocked.length)} left)`
+                  : `${svgIcon('egg', true)}Mystery Egg: ${EGG_HATCH_COST - xp} more Study XP to hatch`}
               </button>
               <div class="buddy-xp-btns">
-                <button class="btn btn-sm ${b.shopOpen ? 'btn-primary' : ''}" style="flex:1;" onclick="toggleBuddyShop()" title="Browse all 30 buddies & Extra XP shop">${svgIcon('paw', true)}Buddies (${b.unlocked.length}/${catalog.length || 30})</button>
-                <button class="btn btn-sm" onclick="demoGainXp(25)" title="Temp test button: simulate +25 Study XP">+25 XP</button>
+                <button class="btn btn-sm ${b.shopOpen ? 'btn-primary' : ''}" style="flex:1;" onclick="toggleBuddyShop()" title="Browse all 30 buddies and unlock with Study XP">${svgIcon('paw', true)}Buddies (${b.unlocked.length}/${catalog.length || 30})</button>
                 <button class="btn btn-sm ${b.randomMode ? 'btn-primary' : ''}" onclick="toggleRandomBuddyMode()" title="Toggle random unlocked buddy shuffle">${svgIcon('shuffle', true)}Random</button>
                 <button class="btn btn-sm ${!(state.prefs.hiddenCards || []).includes('buddyShowcase') ? 'btn-primary' : ''}" onclick="toggleBuddyShowcase()" title="Toggle Full-Art Habitat Stage">${svgIcon('frame', true)}Stage</button>
               </div>
@@ -3907,15 +3902,15 @@
                   ${types.map(t => {
                     const inType = catalog.filter(x => x.type === t.id);
                     const ownedInType = inType.filter(x => b.unlocked.includes(x.id)).length;
-                    const hasReady = inType.some(x => !b.unlocked.includes(x.id) && extraXp >= x.cost);
-                    return `<button class="chip-btn ${browseType === t.id ? 'active' : ''} ${hasReady && browseType !== t.id ? 'unlock-ready' : ''}" onclick="setBuddyBrowseType('${t.id}')" title="${hasReady ? 'New tier ready to unlock with Extra XP!' : `${ownedInType}/3 unlocked`}">${svgIcon(TYPE_ICON_MAP[t.id] || 'paw', true)}${t.label} (${ownedInType}/3)${hasReady ? ` ${svgIcon('unlock', true)}` : ''}</button>`;
+                    const hasReady = inType.some(x => !b.unlocked.includes(x.id) && xp >= x.cost);
+                    return `<button class="chip-btn ${browseType === t.id ? 'active' : ''} ${hasReady && browseType !== t.id ? 'unlock-ready' : ''}" onclick="setBuddyBrowseType('${t.id}')" title="${hasReady ? 'New tier ready to unlock with Study XP!' : `${ownedInType}/3 unlocked`}">${svgIcon(TYPE_ICON_MAP[t.id] || 'paw', true)}${t.label} (${ownedInType}/3)${hasReady ? ` ${svgIcon('unlock', true)}` : ''}</button>`;
                   }).join('')}
                 </div>
                 <div class="buddy-tier-grid">
                   ${tierItems.map(item => {
                     const owned = b.unlocked.includes(item.id);
                     const isActive = b.activeId === item.id;
-                    const canBuy = !owned && extraXp >= item.cost;
+                    const canBuy = !owned && xp >= item.cost;
                     return `
                       <div class="buddy-tier-card ${isActive ? 'active' : ''} ${owned ? 'owned' : 'locked'} ${canBuy ? 'unlock-ready' : ''}">
                         <div class="buddy-tier-head">
@@ -3926,8 +3921,8 @@
                         ${owned
                           ? `<button class="btn btn-sm ${isActive ? 'btn-primary' : ''}" onclick="selectBuddy('${item.id}')">${isActive ? 'Equipped' : 'Bring'}</button>`
                           : canBuy
-                            ? `<button class="btn btn-sm btn-primary" onclick="buyBuddyWithExtraXp('${item.id}')" title="Ready! Click to unlock with banked Extra XP">${svgIcon('unlock', true)}Unlock (${item.cost} XP)</button>`
-                            : `<button class="btn btn-sm" onclick="buyBuddyWithExtraXp('${item.id}')" title="Need ${item.cost - extraXp} more Extra XP">${svgIcon('lock', true)}${extraXp}/${item.cost} XP</button>`
+                            ? `<button class="btn btn-sm btn-primary" onclick="buyBuddyWithExtraXp('${item.id}')" title="Ready! Click to unlock with Study XP">${svgIcon('unlock', true)}Unlock (${item.cost} XP)</button>`
+                            : `<button class="btn btn-sm" onclick="buyBuddyWithExtraXp('${item.id}')" title="Need ${item.cost - xp} more Study XP">${svgIcon('lock', true)}${xp}/${item.cost} XP</button>`
                         }
                       </div>
                     `;
@@ -3957,10 +3952,10 @@
           const catalog = typeof getBuddyCatalog === 'function' ? getBuddyCatalog() : [];
           const scenes = Array.isArray(window.BUDDY_SCENES) ? window.BUDDY_SCENES : [];
           const siblings = cur ? catalog.filter(x => x.type === cur.type) : [];
-          const extraXp = b.extraXp || 0;
+          const xp = b.xp || 0;
           const nextLocked = siblings.find(item => !b.unlocked.includes(item.id)) || null;
-          const nextReady = !!(nextLocked && extraXp >= nextLocked.cost);
-          const nextPct = nextLocked ? Math.min(100, Math.round((extraXp / Math.max(1, nextLocked.cost)) * 100)) : 100;
+          const nextReady = !!(nextLocked && xp >= nextLocked.cost);
+          const nextPct = nextLocked ? Math.min(100, Math.round((xp / Math.max(1, nextLocked.cost)) * 100)) : 100;
           const curScenePref = b.scene || 'auto';
           const resolvedScene = typeof window.resolveBuddyScene === 'function' ? window.resolveBuddyScene(cur, curScenePref) : 'studyDesk';
           const card = document.createElement('div');
@@ -3981,11 +3976,11 @@
             </div>
             ${nextLocked ? `
               <div class="buddy-next-unlock-bar ${nextReady ? 'ready' : ''}">
-                <span>${nextReady ? `${svgIcon('sparkle', true)}<strong>${esc(nextLocked.name)} (${nextLocked.size})</strong> ready to unlock!` : `Next ${cur ? esc(cur.typeLabel) : 'tier'}: <strong>${esc(nextLocked.name)} (${nextLocked.size})</strong> · ${extraXp}/${nextLocked.cost} Extra XP`}</span>
+                <span>${nextReady ? `${svgIcon('sparkle', true)}<strong>${esc(nextLocked.name)} (${nextLocked.size})</strong> ready to unlock!` : `Next ${cur ? esc(cur.typeLabel) : 'tier'}: <strong>${esc(nextLocked.name)} (${nextLocked.size})</strong> · ${xp}/${nextLocked.cost} Study XP`}</span>
                 <div class="buddy-next-unlock-track"><div class="buddy-next-unlock-fill" style="width:${nextPct}%;"></div></div>
                 ${nextReady
                   ? `<button class="btn btn-sm btn-primary" onclick="buyBuddyWithExtraXp('${nextLocked.id}')" style="padding:3px 9px;">${svgIcon('unlock', true)}Unlock (${nextLocked.cost} XP)</button>`
-                  : `<span style="color:var(--muted);font-size:11px;">${nextLocked.cost - extraXp} XP to go</span>`
+                  : `<span style="color:var(--muted);font-size:11px;">${nextLocked.cost - xp} XP to go</span>`
                 }
               </div>
             ` : `
@@ -4003,10 +3998,10 @@
                 ${siblings.map(item => {
                   const owned = b.unlocked.includes(item.id);
                   const active = b.activeId === item.id;
-                  const canBuy = !owned && extraXp >= item.cost;
+                  const canBuy = !owned && xp >= item.cost;
                   const cls = active ? 'active' : (canBuy ? 'unlock-ready' : (!owned ? 'locked-tier' : ''));
-                  const label = owned ? item.size : (canBuy ? `${svgIcon('unlock', true)}${item.size}` : `${svgIcon('lock', true)}${item.size} ${extraXp}/${item.cost}`);
-                  const title = owned ? esc(item.name) : (canBuy ? `Ready! Unlock ${esc(item.name)} for ${item.cost} Extra XP` : `${esc(item.name)} - ${extraXp}/${item.cost} Extra XP (${item.cost - extraXp} more)`);
+                  const label = owned ? item.size : (canBuy ? `${svgIcon('unlock', true)}${item.size}` : `${svgIcon('lock', true)}${item.size} ${xp}/${item.cost}`);
+                  const title = owned ? esc(item.name) : (canBuy ? `Ready! Unlock ${esc(item.name)} for ${item.cost} Study XP` : `${esc(item.name)} - ${xp}/${item.cost} Study XP (${item.cost - xp} more)`);
                   return `<button class="chip-btn ${cls}" onclick="selectBuddy('${item.id}')" title="${title}">${label}</button>`;
                 }).join('')}
               </span>
@@ -4699,9 +4694,9 @@
         if (!hasText) {
           if (typeof triggerBuddy === 'function') triggerBuddy('celebrate', 'Priority checked! Add a real title to earn XP.', 2000);
         } else if (typeof awardStudyXp === 'function') {
-          const res = awardStudyXp(25, 'Top 3 priority', { claimKey: `top3:${d}:${i}`, source: 'top3', maxPerDay: 3 });
+          const res = awardStudyXp(20, 'Top 3 priority', { claimKey: `top3:${d}:${i}` });
           if (typeof triggerBuddy === 'function') {
-            triggerBuddy('celebrate', res.awarded ? 'Top priority checked off! (+25 XP)' : 'Top priority checked off! (XP already claimed)', 2200);
+            triggerBuddy('celebrate', res.awarded ? 'Top priority checked off! (+20 XP)' : 'Top priority checked off!', 2200);
           }
         }
       }
@@ -4738,9 +4733,9 @@
           if (!hasText) {
             if (typeof triggerBuddy === 'function') triggerBuddy('celebrate', 'Task checked! (Needs a real task title for XP)', 2000);
           } else if (typeof awardStudyXp === 'function') {
-            const res = awardStudyXp(20, 'Task completed', { claimKey: `task:${t.id}`, source: 'task', maxPerDay: 6 });
+            const res = awardStudyXp(20, 'Task completed', { claimKey: `task:${t.id}` });
             if (typeof triggerBuddy === 'function') {
-              triggerBuddy('celebrate', res.awarded ? 'Nice work! Task completed (+20 XP).' : (res.blockedReason === 'daily_cap' ? 'Task completed! (Daily task XP limit reached)' : 'Task completed! (XP already claimed)'), 2200);
+              triggerBuddy('celebrate', res.awarded ? 'Nice work! Task completed (+20 XP).' : 'Task completed!', 2200);
             }
           }
         }
@@ -4769,13 +4764,8 @@
       if (h.dates.includes(dateStr)) h.dates = h.dates.filter(x => x !== dateStr);
       else {
         h.dates.push(dateStr);
-        if (dateStr === state.currentDate && typeof awardStudyXp === 'function') {
-          const res = awardStudyXp(15, `Habit: ${h.name}`, { claimKey: `habit:${id}:${dateStr}`, source: 'habit', maxPerDay: 8 });
-          if (typeof triggerBuddy === 'function') {
-            triggerBuddy('celebrate', res.awarded ? `Habit logged: ${h.name} (+15 XP)` : `Habit logged: ${h.name} (XP already claimed)`, 2000);
-          }
-        } else if (typeof triggerBuddy === 'function') {
-          triggerBuddy('celebrate', `Habit backfilled: ${h.name} (XP is for today only)`, 1800);
+        if (typeof triggerBuddy === 'function') {
+          triggerBuddy('celebrate', `Habit logged: ${h.name}`, 1800);
         }
       }
       saveState();
@@ -4797,11 +4787,23 @@
       if (el) el.textContent = `${String(Math.floor(timerSec / 60)).padStart(2, '0')}:${String(timerSec % 60).padStart(2, '0')}`;
       if (btn) btn.textContent = timerRunning ? 'Pause' : 'Start';
     }
+    function bankFocusElapsedXp(finished) {
+      const mins = Math.floor(timerElapsedSec / 60);
+      timerElapsedSec = 0;
+      if (mins >= 1 && typeof awardStudyXp === 'function') {
+        const label = finished ? `Focus block complete (${mins} min)` : `Focus session (${mins} min)`;
+        const res = awardStudyXp(mins, label);
+        if (res.awarded && typeof triggerBuddy === 'function') {
+          triggerBuddy('celebrate', `${label} (+${mins} XP)`, 3000);
+        }
+        renderToday();
+      }
+    }
     window.setTimer = function(mins) {
       timerRunning = false;
       clearInterval(timerHandle);
+      bankFocusElapsedXp(false);
       timerSec = mins * 60;
-      timerElapsedSec = 0;
       updateTimerUi();
     };
     window.resetTimer = function() { setTimer(25); };
@@ -4809,6 +4811,7 @@
       if (timerRunning) {
         timerRunning = false;
         clearInterval(timerHandle);
+        bankFocusElapsedXp(false);
       } else {
         if (timerSec <= 0) {
           timerSec = 25 * 60;
@@ -4823,16 +4826,8 @@
           } else {
             timerRunning = false;
             clearInterval(timerHandle);
-            const ranFull = timerElapsedSec >= 60;
-            timerElapsedSec = 0;
             updateTimerUi();
-            if (ranFull && typeof awardStudyXp === 'function') {
-              const res = awardStudyXp(35, 'Focus block complete', { source: 'focus', maxPerDay: 8 });
-              if (typeof triggerBuddy === 'function') {
-                triggerBuddy('celebrate', res.awarded ? 'Focus block complete! (+35 XP)' : 'Focus block complete! (Daily focus XP limit reached)', 3200);
-              }
-            }
-            renderToday();
+            bankFocusElapsedXp(true);
           }
         }, 1000);
       }
@@ -5639,7 +5634,6 @@
       ],
     };
 
-    const DAILY_EGG_XP_CAP = 100;
     const EGG_HATCH_COST = 100;
 
     const buddyRuntime = {
@@ -5667,12 +5661,12 @@
       if (!state.buddy.activeId) state.buddy.activeId = 'cat_M';
       if (!Array.isArray(state.buddy.unlocked) || !state.buddy.unlocked.length) state.buddy.unlocked = ['cat_M'];
       if (!state.buddy.unlocked.includes('cat_M')) state.buddy.unlocked.unshift('cat_M');
-      if (typeof state.buddy.eggXp !== 'number' || Number.isNaN(state.buddy.eggXp)) state.buddy.eggXp = 0;
-      if (typeof state.buddy.extraXp !== 'number' || Number.isNaN(state.buddy.extraXp)) state.buddy.extraXp = 0;
-      if (!state.buddy.dailyXpByDate || typeof state.buddy.dailyXpByDate !== 'object') state.buddy.dailyXpByDate = {};
+      if (typeof state.buddy.xp !== 'number' || Number.isNaN(state.buddy.xp)) {
+        const legacyEgg = typeof state.buddy.eggXp === 'number' && !Number.isNaN(state.buddy.eggXp) ? state.buddy.eggXp : 0;
+        const legacyExtra = typeof state.buddy.extraXp === 'number' && !Number.isNaN(state.buddy.extraXp) ? state.buddy.extraXp : 0;
+        state.buddy.xp = Math.max(0, Math.round(legacyEgg + legacyExtra));
+      }
       if (!state.buddy.xpClaimed || typeof state.buddy.xpClaimed !== 'object') state.buddy.xpClaimed = {};
-      if (!state.buddy.dailySourceCounts || typeof state.buddy.dailySourceCounts !== 'object') state.buddy.dailySourceCounts = {};
-      if (!state.buddy.lastSourceTime || typeof state.buddy.lastSourceTime !== 'object') state.buddy.lastSourceTime = {};
       if (!state.buddy.browseType) {
         const cur = getBuddyById(state.buddy.activeId);
         state.buddy.browseType = cur ? cur.type : 'cat';
@@ -5688,83 +5682,41 @@
 
     window.awardStudyXp = function(amount, reason = 'Study progress', opts = {}) {
       const pts = Math.max(0, Math.round(Number(amount) || 0));
-      if (!pts) return { awarded: false, blockedReason: 'zero', toEgg: 0, overflow: 0 };
+      if (!pts) return { awarded: false, blockedReason: 'zero', xp: 0 };
       const b = ensureBuddyState();
-      const d = state.currentDate;
 
-      // Anti-abuse 1: One-time claim deduplication (prevents uncheck/recheck XP farming)
+      // One-time claim deduplication (prevents uncheck/recheck double-dipping; zero daily caps)
       if (opts && opts.claimKey) {
         if (b.xpClaimed[opts.claimKey]) {
-          showToast(`${reason}: XP already claimed (no double-dipping on re-check).`);
-          return { awarded: false, blockedReason: 'already_claimed', toEgg: 0, overflow: 0 };
+          return { awarded: false, blockedReason: 'already_claimed', xp: b.xp };
         }
-      }
-      // Anti-abuse 2: Per-source daily count cap (prevents dummy-task or sip spam)
-      if (opts && opts.source && typeof opts.maxPerDay === 'number') {
-        if (!b.dailySourceCounts[d]) b.dailySourceCounts[d] = {};
-        const used = b.dailySourceCounts[d][opts.source] || 0;
-        if (used >= opts.maxPerDay) {
-          showToast(`${reason}: Daily XP cap for this action reached (${opts.maxPerDay}/day).`);
-          return { awarded: false, blockedReason: 'daily_cap', toEgg: 0, overflow: 0 };
-        }
-      }
-      // Anti-abuse 3: Optional per-source cooldown
-      if (opts && opts.source && typeof opts.minCooldownMs === 'number' && opts.minCooldownMs > 0) {
-        const lastTs = b.lastSourceTime[opts.source] || 0;
-        if (Date.now() - lastTs < opts.minCooldownMs) {
-          return { awarded: false, blockedReason: 'cooldown', toEgg: 0, overflow: 0 };
-        }
+        b.xpClaimed[opts.claimKey] = Date.now();
       }
 
-      const earnedToday = b.dailyXpByDate[d] || 0;
-      const capLeft = Math.max(0, DAILY_EGG_XP_CAP - earnedToday);
-      const eggNeed = Math.max(0, EGG_HATCH_COST - (b.eggXp || 0));
-      const toEgg = Math.min(pts, capLeft, eggNeed);
-      const overflow = pts - toEgg;
-
-      if (opts && opts.claimKey) b.xpClaimed[opts.claimKey] = Date.now();
-      if (opts && opts.source) {
-        if (!b.dailySourceCounts[d]) b.dailySourceCounts[d] = {};
-        b.dailySourceCounts[d][opts.source] = (b.dailySourceCounts[d][opts.source] || 0) + 1;
-        b.lastSourceTime[opts.source] = Date.now();
-      }
-
-      if (toEgg > 0) {
-        b.eggXp = (b.eggXp || 0) + toEgg;
-        b.dailyXpByDate[d] = earnedToday + toEgg;
-      }
-      if (overflow > 0) {
-        b.extraXp = (b.extraXp || 0) + overflow;
-      }
+      const prevXp = b.xp || 0;
+      b.xp = prevXp + pts;
       saveState();
 
-      if (b.eggXp >= EGG_HATCH_COST && toEgg > 0) {
-        showToast(`${reason}: +${pts} XP! Mystery Buddy Egg is ready to hatch!`);
-      } else if (toEgg > 0 && overflow > 0) {
-        showToast(`${reason}: +${toEgg} Egg XP (daily cap hit) & +${overflow} Extra XP banked.`);
-      } else if (overflow > 0) {
-        showToast(`${reason}: Daily Egg Cap reached - +${overflow} Extra XP banked for the shop.`);
+      if (prevXp < EGG_HATCH_COST && b.xp >= EGG_HATCH_COST) {
+        showToast(`${reason}: +${pts} Study XP! Mystery Buddy Egg is ready to hatch!`);
       } else {
-        showToast(`${reason}: +${toEgg} Egg XP (${b.eggXp}/${EGG_HATCH_COST}).`);
+        showToast(`${reason}: +${pts} Study XP (${b.xp} XP total).`);
       }
-      return { awarded: true, blockedReason: null, toEgg, overflow };
+      return { awarded: true, blockedReason: null, xp: b.xp };
     };
 
     window.hatchMysteryEgg = function() {
       const b = ensureBuddyState();
-      if ((b.eggXp || 0) < EGG_HATCH_COST) {
-        showToast(`Need ${EGG_HATCH_COST - (b.eggXp || 0)} more Egg XP to hatch.`);
+      if ((b.xp || 0) < EGG_HATCH_COST) {
+        showToast(`Need ${EGG_HATCH_COST - (b.xp || 0)} more Study XP to hatch.`);
         return;
       }
-      b.eggXp -= EGG_HATCH_COST;
       const locked = getBuddyCatalog().filter(item => !b.unlocked.includes(item.id));
       if (!locked.length) {
-        b.extraXp = (b.extraXp || 0) + 60;
-        saveState();
-        triggerBuddy('celebrate', `All ${getBuddyCatalog().length} buddies owned! Egg converted into +60 Extra XP.`, 3200);
-        renderToday();
+        triggerBuddy('celebrate', `All ${getBuddyCatalog().length} buddies already unlocked!`, 2800);
         return;
       }
+      b.xp -= EGG_HATCH_COST;
       const picked = locked[Math.floor(Math.random() * locked.length)];
       b.unlocked.push(picked.id);
       b.activeId = picked.id;
@@ -5783,16 +5735,16 @@
         selectBuddy(item.id);
         return;
       }
-      if ((b.extraXp || 0) < item.cost) {
-        showToast(`Need ${item.cost - (b.extraXp || 0)} more Extra XP to unlock ${item.name}.`);
+      if ((b.xp || 0) < item.cost) {
+        showToast(`Need ${item.cost - (b.xp || 0)} more Study XP to unlock ${item.name}.`);
         return;
       }
-      b.extraXp -= item.cost;
+      b.xp -= item.cost;
       b.unlocked.push(item.id);
       b.activeId = item.id;
       b.browseType = item.type;
       saveState();
-      triggerBuddy('celebrate', `Unlocked ${item.name} (${item.size}) with Extra XP!`, 3000);
+      triggerBuddy('celebrate', `Unlocked ${item.name} (${item.size})!`, 3000);
       showToast(`Unlocked ${item.name} (${item.typeLabel} · ${item.size})!`);
       renderToday();
     };
@@ -5823,12 +5775,6 @@
       const b = ensureBuddyState();
       b.shopOpen = !b.shopOpen;
       saveState();
-      renderToday();
-    };
-
-    window.demoGainXp = function(pts = 25) {
-      awardStudyXp(pts, 'Study XP Boost');
-      triggerBuddy('celebrate', `+${pts} Study XP logged!`, 1800);
       renderToday();
     };
 
@@ -6043,7 +5989,7 @@
       document.querySelectorAll('[data-buddy-species]').forEach(el => { el.textContent = speciesBadge; });
 
       document.querySelectorAll('[data-egg-art]').forEach(el => {
-        const ready = (b.eggXp || 0) >= EGG_HATCH_COST;
+        const ready = (b.xp || 0) >= EGG_HATCH_COST;
         const frames = (window.EGG_FRAMES && (ready ? window.EGG_FRAMES.ready : window.EGG_FRAMES.idle)) || ['( ? )'];
         el.textContent = frames[reduced ? 0 : (buddyRuntime.tick % frames.length)];
       });
@@ -6137,11 +6083,9 @@
       }
       const nextWater = Math.min(8, prevWater + 1);
       state.wellness[d].water = nextWater;
-      const res = awardStudyXp(10, 'Hydration break', { claimKey: `water:${d}:${nextWater}`, source: 'water', maxPerDay: 4 });
       saveState();
       renderAll();
-      const suffix = res.awarded ? '(+10 XP)' : (res.blockedReason === 'daily_cap' ? '(4/4 daily hydration XP claimed)' : '(XP already claimed)');
-      triggerBuddy('hydrate', `Sip! Logged glass ${nextWater}/8 ${suffix}.`, 2800);
+      triggerBuddy('hydrate', `Sip! Logged glass ${nextWater}/8.`, 2600);
     };
 
     window.setBuddyHat = function(hat) {

@@ -85,6 +85,7 @@ Open **`http://127.0.0.1:9496`** in your browser.
 Every buddy in `buddies.js` is built to a strict pure-ASCII rendering contract:
 - **10 animal families x 3 sizes (`M`, `L`, `XL`) = 30 buddies**, starting from an interactive egg (`idle`, `ready`, `hatch`).
 - **11 animation states** with zero width or height jitter and non-destructive prop stamping.
+- **Calm, zero-guilt Study XP:** Single cumulative `Study XP` pool earned from Focus Timer sessions (`+1 XP/min`) and completing tasks or Top 3 priorities (`+20 XP` once per item). Zero daily caps, zero daily logins, zero streaks, and zero pet decay.
 - **Unique 3-frame animations** per buddy for `eat` (treat), `play`, `stretch`, and `hydrate`.
 
 <details>
