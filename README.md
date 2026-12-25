@@ -17,7 +17,11 @@ Standalone browser companion for **[Brightspace Study Sync](https://github.com/P
 [![Privacy: 100% Local](https://img.shields.io/badge/PRIVACY-100%25%20LOCAL-0f7490?style=for-the-badge)](#how-it-stays-local-and-isolated)
 [![Cost: Free & Open Source](https://img.shields.io/badge/COST-FREE%20%26%20OPEN%20SOURCE-0f172a?style=for-the-badge)](extension.json)
 
-**[Quick Start](#get-started-zero-dependencies-15-seconds)** | **[Top Features](#top-features)** | **[30 ASCII Study Buddies](#30-collectible-ascii-study-buddies)** | **[BSS Companion Extension](#brightspace-study-sync-companion-extension)** | **[Desktop Edition](https://github.com/Pyranpu/brightspace-study-sync)** | **[Android Edition](https://github.com/Pyranpu/brightspace-study-sync-android)**
+**[Quick Start](#get-started-zero-dependencies-15-seconds)** | **[Planner Gallery](#planner-gallery)** | **[30 ASCII Study Buddies](#30-collectible-ascii-study-buddies)** | **[BSS Companion Extension](#brightspace-study-sync-companion-extension)** | **[Desktop Edition](https://github.com/Pyranpu/brightspace-study-sync)** | **[Android Edition](https://github.com/Pyranpu/brightspace-study-sync-android)**
+
+<br />
+
+<img src="assets/screenshots/01-planner-today-light.png" alt="BSS Digital Life Planner Warm Editorial Today Dashboard with Daily Agenda, Energy Match, and ASCII Study Buddy" width="900" />
 
 </div>
 
@@ -66,12 +70,43 @@ Open **`http://127.0.0.1:9496`** in your browser.
 
 ---
 
+## Planner Gallery
+
+| Warm Editorial Light (Today + Study Buddy) | Dark Mode + Autumn Seasonal Theme |
+| :---: | :---: |
+| ![Warm Editorial Light Dashboard](assets/screenshots/01-planner-today-light.png)<br />Daily Agenda & Energy Match, dot-grid paper, and Mochi Full-Art Study Desk habitat. | ![Autumn Dark Mode](assets/screenshots/02-planner-autumn-dark.png)<br />Dark WCAG AA palette with Terracotta accent, Autumn leaves, and Woodland Buddy. |
+| **Spring Seasonal Theme + Sage Accent** | **All 30 ASCII Study Buddies (Contact Sheet)** |
+| ![Spring Sage Mode](assets/screenshots/03-planner-spring-sage.png)<br />Spring ambient theme paired with Sage accent and Amphibian Buddy. | ![All 30 ASCII Study Buddies Contact Sheet](assets/screenshots/04-buddy-contact-sheet.png)<br />Full 10x3 contact sheet rendered directly by `scripts/buddy_qa.py`. |
+
+---
+
 ## 30 Collectible ASCII Study Buddies
 
 Every buddy in `buddies.js` is built to a strict pure-ASCII rendering contract:
 - **10 animal families x 3 sizes (`M`, `L`, `XL`) = 30 buddies**, starting from an interactive egg (`idle`, `ready`, `hatch`).
 - **11 animation states** with zero width or height jitter and non-destructive prop stamping.
 - **Unique 3-frame animations** per buddy for `eat` (treat), `play`, `stretch`, and `hydrate`.
+
+<details>
+<summary>Browse the Full 30-Buddy ASCII Library (All 10 Families: M, L &amp; XL)</summary>
+
+<table>
+  <thead><tr><th>Family</th><th>Medium (M)</th><th>Large (L)</th><th>Extra Large (XL)</th></tr></thead>
+  <tbody>
+  <tr><td><b>Cat</b></td><td valign="top"><b>Kitten</b><pre></pre></td><td valign="top"><b>Tabby Cat</b><pre></pre></td><td valign="top"><b>Maine Coon</b><pre></pre></td></tr>
+  <tr><td><b>Fish</b></td><td valign="top"><b>Tiny Fish</b><pre></pre></td><td valign="top"><b>Koi Fish</b><pre></pre></td><td valign="top"><b>Great Shark</b><pre></pre></td></tr>
+  <tr><td><b>Dog</b></td><td valign="top"><b>Puppy</b><pre></pre></td><td valign="top"><b>Husky</b><pre></pre></td><td valign="top"><b>Big Shepherd</b><pre></pre></td></tr>
+  <tr><td><b>Amphibian</b></td><td valign="top"><b>Pond Frog</b><pre></pre></td><td valign="top"><b>Salamander</b><pre></pre></td><td valign="top"><b>Axolotl</b><pre></pre></td></tr>
+  <tr><td><b>Reptile</b></td><td valign="top"><b>Desk Gecko</b><pre></pre></td><td valign="top"><b>Box Turtle</b><pre></pre></td><td valign="top"><b>Elder Dragon</b><pre></pre></td></tr>
+  <tr><td><b>Bug</b></td><td valign="top"><b>Cute Pill Bug</b><pre></pre></td><td valign="top"><b>Bumblebee</b><pre></pre></td><td valign="top"><b>Luna Moth</b><pre></pre></td></tr>
+  <tr><td><b>Bird</b></td><td valign="top"><b>Round Robin</b><pre></pre></td><td valign="top"><b>Barn Owl</b><pre></pre></td><td valign="top"><b>Great Raven</b><pre></pre></td></tr>
+  <tr><td><b>Rodent</b></td><td valign="top"><b>Hamster</b><pre></pre></td><td valign="top"><b>Red Squirrel</b><pre></pre></td><td valign="top"><b>Giant Bunny</b><pre></pre></td></tr>
+  <tr><td><b>Marine</b></td><td valign="top"><b>Baby Jelly</b><pre></pre></td><td valign="top"><b>Manta Ray</b><pre></pre></td><td valign="top"><b>Gentle Whale</b><pre></pre></td></tr>
+  <tr><td><b>Woodland</b></td><td valign="top"><b>Hedgehog</b><pre></pre></td><td valign="top"><b>Red Fox</b><pre></pre></td><td valign="top"><b>Crowned Stag</b><pre></pre></td></tr>
+  </tbody>
+</table>
+
+</details>
 
 ---
 
