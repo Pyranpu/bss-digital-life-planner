@@ -2,6 +2,7 @@
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -19,6 +20,10 @@ const MAX_STATE_BYTES = 10 * 1024 * 1024;
 const ALLOWED_HOSTS = new Set([`127.0.0.1:${PORT}`, `localhost:${PORT}`]);
 const ALLOWED_ORIGINS = new Set([`http://127.0.0.1:${PORT}`, `http://localhost:${PORT}`]);
 
+const PANEL_PORT = Number(process.env.BSS_PANEL_PORT || 9495);
+const PANEL_ORIGIN = `http://127.0.0.1:${PANEL_PORT}`;
+const PROXY_PATHS = new Set(['/api/tool', '/api/upload', '/api/health']);
+
 const MIME = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'application/javascript; charset=utf-8',
@@ -27,7 +32,45 @@ const MIME = {
   '.json': 'application/json; charset=utf-8',
   '.webmanifest': 'application/manifest+json; charset=utf-8',
   '.svg': 'image/svg+xml',
+  '.png': 'image/png',
 };
+
+function proxyToStudyPanel(req, res, targetUrl) {
+  const upstreamUrl = new URL(targetUrl, PANEL_ORIGIN);
+  const headers = { ...req.headers, host: `127.0.0.1:${PANEL_PORT}` };
+  delete headers['content-length'];
+  if (req.headers['content-length'] !== undefined) {
+    headers['content-length'] = req.headers['content-length'];
+  }
+  const proxyReq = http.request(
+    {
+      hostname: '127.0.0.1',
+      port: PANEL_PORT,
+      path: `${upstreamUrl.pathname}${upstreamUrl.search}`,
+      method: req.method,
+      headers,
+    },
+    (proxyRes) => {
+      const resHeaders = { ...proxyRes.headers };
+      if (!resHeaders['cache-control']) resHeaders['cache-control'] = 'no-store';
+      res.writeHead(proxyRes.statusCode || 502, resHeaders);
+      proxyRes.pipe(res);
+    },
+  );
+  proxyReq.on('error', () => {
+    if (!res.headersSent) {
+      return sendJson(res, 503, {
+        ok: false,
+        error: `Study Panel backend not running on 127.0.0.1:${PANEL_PORT}. Start it with: python scripts/study_panel_mcp.py --serve`,
+      });
+    }
+    res.end();
+  });
+  req.on('error', () => {
+    proxyReq.destroy();
+  });
+  req.pipe(proxyReq);
+}
 
 function sendJson(res, status, obj) {
   const body = JSON.stringify(obj);
@@ -74,10 +117,12 @@ function isAllowedMutationRequest(req) {
 
 function getBssContext() {
   const hasStudyPanel = fs.existsSync(path.join(__dirname, 'bss-study-panel.html'));
+  const extMeta = readJsonSafe(path.join(__dirname, 'extension.json')) || {};
+  const fallbackVersion = extMeta.version || '0.8.1';
   if (!BSS_ROOT) {
     return {
       name: 'Brightspace Study Sync',
-      version: '0.7.5',
+      version: fallbackVersion,
       description: '',
       skillsCount: 0,
       skills: [],
@@ -101,7 +146,7 @@ function getBssContext() {
   } catch {}
   return {
     name: plugin.displayName || plugin.name || 'Brightspace Study Sync',
-    version: plugin.version || '0.7.5',
+    version: plugin.version || fallbackVersion,
     description: plugin.description || '',
     skillsCount: skills.length,
     skills,
@@ -115,14 +160,20 @@ function getBssContext() {
 const server = http.createServer((req, res) => {
   const url = new URL(req.url || '/', `http://${HOST}:${PORT}`);
 
-  if (url.pathname === '/api/health') {
-    return sendJson(res, 200, {
-      ok: true,
-      mode: 'standalone-desktop-browser',
-      port: PORT,
-      storage: DATA_FILE,
-      timestamp: new Date().toISOString(),
-    });
+  if (PROXY_PATHS.has(url.pathname)) {
+    return proxyToStudyPanel(req, res, `${url.pathname}${url.search}`);
+  }
+
+  if (url.pathname === '/favicon.ico') {
+    const iconPath = path.join(__dirname, 'logo.svg');
+    if (fs.existsSync(iconPath)) {
+      res.writeHead(200, { 'Content-Type': 'image/svg+xml', 'Cache-Control': 'no-store' });
+      fs.createReadStream(iconPath).pipe(res);
+      return;
+    }
+    res.writeHead(204);
+    res.end();
+    return;
   }
 
   if (url.pathname === '/api/bss-context') {
@@ -146,6 +197,10 @@ const server = http.createServer((req, res) => {
       if (!isAllowedMutationRequest(req)) {
         return sendJson(res, 403, { error: 'Forbidden cross-origin request' });
       }
+      const contentType = String(req.headers['content-type'] || '').split(';')[0].trim().toLowerCase();
+      if (contentType !== 'application/json') {
+        return sendJson(res, 415, { error: 'Content-Type must be application/json' });
+      }
       const chunks = [];
       let byteLen = 0;
       let tooLarge = false;
@@ -168,7 +223,10 @@ const server = http.createServer((req, res) => {
         } catch {
           return sendJson(res, 400, { error: 'Invalid JSON payload' });
         }
-        const tmpFile = `${DATA_FILE}.tmp`;
+        if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) {
+          return sendJson(res, 400, { error: 'State payload must be a JSON object' });
+        }
+        const tmpFile = `${DATA_FILE}.${process.pid}.${Date.now()}.${crypto.randomBytes(6).toString('hex')}.tmp`;
         try {
           fs.writeFileSync(tmpFile, JSON.stringify(parsed, null, 2), 'utf-8');
           fs.renameSync(tmpFile, DATA_FILE);
@@ -203,15 +261,16 @@ const server = http.createServer((req, res) => {
     res.end('Bad request');
     return;
   }
-  if (safePath.includes('\0')) {
+  if (safePath.includes('\0') || safePath.includes(':')) {
     res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
     res.end('Bad request');
     return;
   }
   const segments = safePath.split(/[\\/]+/).filter(Boolean);
   const blocked = segments.some((seg) => {
-    const low = seg.toLowerCase();
-    return seg.startsWith('.') || low === 'planner-data.json' || low === 'planner-data.json.tmp';
+    if (/[. ]+$/.test(seg)) return true;
+    const norm = seg.replace(/[. ]+$/, '').toLowerCase();
+    return norm.startsWith('.') || norm === 'planner-data.json' || norm === 'planner-data.json.tmp' || norm.startsWith('planner-data.json.');
   });
   if (blocked) {
     res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });

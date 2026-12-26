@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light dark" />
   <title>BSS Digital Life Planner</title>
+  <link rel="icon" href="/logo.svg" type="image/svg+xml" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <style>
     :root {
@@ -16,13 +17,13 @@
       --border-strong: rgba(28, 25, 23, 0.14);
       --paper-ink: rgba(28, 25, 23, 0.055);
       --text: #1c1917;
-      --muted: #78716c;
-      --accent: #2c5f9e;
-      --accent-soft: rgba(44, 95, 158, 0.10);
+      --muted: #57534e;
+      --accent: #1459b0;
+      --accent-soft: rgba(20, 89, 176, 0.10);
       --accent-text: #ffffff;
-      --danger: #c24136;
-      --warn: #b46914;
-      --ok: #2e7d4f;
+      --danger: #a83025;
+      --warn: #8a4c09;
+      --ok: #1d6139;
       --shadow: 0 1px 2px rgba(28, 25, 23, 0.04), 0 8px 24px rgba(28, 25, 23, 0.04);
       --shadow-popover: 0 4px 12px rgba(28, 25, 23, 0.08), 0 16px 40px rgba(28, 25, 23, 0.12);
       --radius: 13px;
@@ -34,17 +35,17 @@
       --header-grad: none;
     }
 
-    /* BSS Blue + 9 Warm Stationery Pastel Themes */
-    [data-theme="bss"]        { --accent: #1A73E8; --accent-soft: rgba(26, 115, 232, 0.10); }
-    [data-theme="blush"]      { --accent: #b86c79; --accent-soft: rgba(184, 108, 121, 0.12); }
-    [data-theme="sage"]       { --accent: #5e7d6c; --accent-soft: rgba(94, 125, 108, 0.12); }
-    [data-theme="cornflower"] { --accent: #4e6fa6; --accent-soft: rgba(78, 111, 166, 0.12); }
-    [data-theme="lilac"]      { --accent: #7a6499; --accent-soft: rgba(122, 100, 153, 0.12); }
-    [data-theme="honey"]      { --accent: #b08035; --accent-soft: rgba(176, 128, 53, 0.13); }
-    [data-theme="terracotta"] { --accent: #ad6144; --accent-soft: rgba(173, 97, 68, 0.12); }
-    [data-theme="eucalyptus"] { --accent: #427873; --accent-soft: rgba(66, 120, 115, 0.12); }
-    [data-theme="oat"]        { --accent: #826f5b; --accent-soft: rgba(130, 111, 91, 0.13); }
-    [data-theme="slate"]      { --accent: #536375; --accent-soft: rgba(83, 99, 117, 0.12); }
+    /* BSS Blue + 9 Warm Stationery Pastel Themes (WCAG AA >= 4.5:1 light mode) */
+    [data-theme="bss"]        { --accent: #1459b0; --accent-soft: rgba(20, 89, 176, 0.10); }
+    [data-theme="blush"]      { --accent: #944452; --accent-soft: rgba(148, 68, 82, 0.12); }
+    [data-theme="sage"]       { --accent: #426150; --accent-soft: rgba(66, 97, 80, 0.12); }
+    [data-theme="cornflower"] { --accent: #3b5a8e; --accent-soft: rgba(59, 90, 142, 0.12); }
+    [data-theme="lilac"]      { --accent: #624a82; --accent-soft: rgba(98, 74, 130, 0.12); }
+    [data-theme="honey"]      { --accent: #7d5413; --accent-soft: rgba(125, 84, 19, 0.13); }
+    [data-theme="terracotta"] { --accent: #944a2f; --accent-soft: rgba(148, 74, 47, 0.12); }
+    [data-theme="eucalyptus"] { --accent: #31625d; --accent-soft: rgba(49, 98, 93, 0.12); }
+    [data-theme="oat"]        { --accent: #695846; --accent-soft: rgba(105, 88, 70, 0.13); }
+    [data-theme="slate"]      { --accent: #465566; --accent-soft: rgba(70, 85, 102, 0.12); }
 
     /* Warm Espresso Dark Mode Tokens */
     [data-mode="dark"] {
@@ -57,20 +58,36 @@
       --paper-ink: rgba(237, 233, 227, 0.06);
       --text: #ede9e3;
       --muted: #a8a29e;
-      --accent-soft: rgba(237, 233, 227, 0.09);
+      --accent-soft: rgba(108, 168, 247, 0.16);
+      --accent-text: #161513;
+      --danger: #f08076;
+      --warn: #eab063;
+      --ok: #6fd098;
       --shadow: 0 1px 2px rgba(0, 0, 0, 0.24), 0 8px 24px rgba(0, 0, 0, 0.28);
       --shadow-popover: 0 8px 24px rgba(0, 0, 0, 0.42), 0 20px 52px rgba(0, 0, 0, 0.48);
     }
+
+    /* Dark Mode Base Theme Overrides (WCAG AA >= 4.5:1 on #1f1d1a) */
+    [data-mode="dark"][data-theme="bss"]        { --accent: #6ca8f7; --accent-soft: rgba(108, 168, 247, 0.16); }
+    [data-mode="dark"][data-theme="blush"]      { --accent: #e39ba7; --accent-soft: rgba(227, 155, 167, 0.16); }
+    [data-mode="dark"][data-theme="sage"]       { --accent: #93b8a2; --accent-soft: rgba(147, 184, 162, 0.16); }
+    [data-mode="dark"][data-theme="cornflower"] { --accent: #8baee6; --accent-soft: rgba(139, 174, 230, 0.16); }
+    [data-mode="dark"][data-theme="lilac"]      { --accent: #b8a0d9; --accent-soft: rgba(184, 160, 217, 0.16); }
+    [data-mode="dark"][data-theme="honey"]      { --accent: #dfb160; --accent-soft: rgba(223, 177, 96, 0.16); }
+    [data-mode="dark"][data-theme="terracotta"] { --accent: #de9679; --accent-soft: rgba(222, 150, 121, 0.16); }
+    [data-mode="dark"][data-theme="eucalyptus"] { --accent: #7cbab3; --accent-soft: rgba(124, 186, 179, 0.16); }
+    [data-mode="dark"][data-theme="oat"]        { --accent: #c2ae97; --accent-soft: rgba(194, 174, 151, 0.16); }
+    [data-mode="dark"][data-theme="slate"]      { --accent: #9bb0c7; --accent-soft: rgba(155, 176, 199, 0.16); }
 
     /* 4 Seasonal Preset Themes (WCAG AA verified Light & Dark, decoupled from data-theme) */
     [data-season="spring"] {
       --bg: #faf7f5;
       --surface: #ffffff;
       --surface-2: #f4eeec;
-      --accent: #a65465;
-      --accent-soft: rgba(166, 84, 101, 0.12);
+      --accent: #964657;
+      --accent-soft: rgba(150, 70, 87, 0.12);
       --text: #1f1b1a;
-      --muted: #6c6260;
+      --muted: #5c5250;
       --paper-ink: rgba(94, 125, 108, 0.07);
     }
     [data-mode="dark"][data-season="spring"] {
@@ -87,10 +104,10 @@
       --bg: #fbf9f3;
       --surface: #ffffff;
       --surface-2: #f4f0e4;
-      --accent: #8f6319;
-      --accent-soft: rgba(143, 99, 25, 0.12);
+      --accent: #7d5413;
+      --accent-soft: rgba(125, 84, 19, 0.12);
       --text: #1d1a14;
-      --muted: #665e50;
+      --muted: #595143;
       --paper-ink: rgba(66, 120, 115, 0.065);
     }
     [data-mode="dark"][data-season="summer"] {
@@ -107,17 +124,17 @@
       --bg: #faf6f1;
       --surface: #ffffff;
       --surface-2: #f3eae0;
-      --accent: #9c4a2e;
-      --accent-soft: rgba(156, 74, 46, 0.12);
+      --accent: #8d4127;
+      --accent-soft: rgba(141, 65, 39, 0.12);
       --text: #1f1916;
-      --muted: #6a5e56;
+      --muted: #594e47;
       --paper-ink: rgba(156, 74, 46, 0.065);
     }
     [data-mode="dark"][data-season="autumn"] {
       --bg: #181412;
       --surface: #221c19;
       --surface-2: #2c2420;
-      --accent: #dd8867;
+      --accent: #e59675;
       --accent-soft: rgba(221, 136, 103, 0.15);
       --text: #f0e8e2;
       --muted: #aea299;
@@ -127,10 +144,10 @@
       --bg: #f6f8fa;
       --surface: #ffffff;
       --surface-2: #edf1f6;
-      --accent: #3d5f94;
-      --accent-soft: rgba(61, 95, 148, 0.12);
+      --accent: #365585;
+      --accent-soft: rgba(54, 85, 133, 0.12);
       --text: #181c22;
-      --muted: #58616e;
+      --muted: #4a525e;
       --paper-ink: rgba(61, 95, 148, 0.065);
     }
     [data-mode="dark"][data-season="winter"] {
@@ -667,6 +684,22 @@
       color: var(--accent-text);
       border-color: var(--accent);
     }
+    .pill-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .mobile-only-h1 { display: none; }
 
     /* Main Area */
     .main {
@@ -1359,7 +1392,7 @@
     .just-saved {
       animation: savePulse 420ms ease-out;
     }
-    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible {
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible, [role="button"]:focus-visible {
       outline: 2px solid var(--accent);
       outline-offset: 1px;
     }
@@ -1462,6 +1495,7 @@
         width: 100%;
         justify-content: flex-start;
         flex-wrap: nowrap;
+        gap: 4px;
       }
       .date-title {
         font-size: clamp(16px, 4.2vw, 20px);
@@ -1469,8 +1503,13 @@
         overflow: hidden;
         text-overflow: ellipsis;
         margin: 0 2px;
-        flex: 1;
+        flex: 0 1 auto;
         min-width: 0;
+      }
+      .mobile-only-h1 { display: block; }
+      input[type="checkbox"], button.sched-act-btn, .wrap-input, #buddyNameInput {
+        min-width: 24px;
+        min-height: 24px;
       }
       .topbar-right {
         width: 100%;
@@ -1651,7 +1690,8 @@
     .badge-warn { background: rgba(217, 119, 6, 0.15); color: var(--warn); }
     .badge-danger { background: rgba(239, 68, 68, 0.15); color: var(--danger); }
     .badge-ok { background: rgba(22, 163, 74, 0.15); color: var(--ok); }
-    .badge-gcal { background: rgba(26, 115, 232, 0.14); color: #1A73E8; }
+    .badge-gcal { background: rgba(26, 115, 232, 0.14); color: #1458b3; }
+    [data-mode="dark"] .badge-gcal { color: #7ab2fb; }
 
     /* Lists & Rows */
     .item-list { display: flex; flex-direction: column; gap: 7px; }
@@ -1785,8 +1825,8 @@
     }
     .dot-picker { display: flex; gap: 3px; }
     .dot-btn {
-      width: 23px;
-      height: 23px;
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
       border: 1px solid var(--border);
       background: var(--surface-2);
@@ -1959,7 +1999,7 @@
       position: fixed;
       right: 22px;
       bottom: 22px;
-      z-index: 950;
+      z-index: 60;
       width: 248px;
       background: var(--surface);
       border: 1.5px solid var(--accent);
@@ -2301,7 +2341,7 @@
           <button data-view="bss"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span class="nav-label">BSS Study Sources</span></button>
         </nav>
 
-        <div class="sidebar-buddy-card study-buddy-el" onclick="petBuddy()" title="Click to pet your study buddy">
+        <div class="sidebar-buddy-card study-buddy-el" role="button" tabindex="0" onclick="petBuddy()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" title="Click to pet your study buddy">
           <div class="sidebar-buddy-top">
             <span class="sidebar-buddy-name" data-buddy-name>Study Buddy</span>
             <span class="mascot-badge" id="mascotBadge" title="BSS Study Buddy - click to pet" role="button" tabindex="0">(=^.^=)</span>
@@ -2387,6 +2427,7 @@
   </div>
 
   <main class="main" id="mainContent">
+    <h1 class="sr-only mobile-only-h1">BSS Digital Life Planner</h1>
     <header class="topbar">
       <div class="date-nav">
         <button type="button" class="btn btn-sm btn-icon-only drawer-open-btn" id="drawerOpenBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="appSidebar">
@@ -2547,20 +2588,20 @@
         </div>
       </div>
       <div class="bss-iframe-wrap">
-        <iframe src="/bss-study-panel.html" title="Brightspace Study Sync Panel"></iframe>
+        <iframe src="/bss-study-panel.html?standalone=1" title="Brightspace Study Sync Panel"></iframe>
       </div>
     </section>
   </main>
 
   <!-- QUICK ADD MODAL -->
-  <div class="modal-backdrop" id="quickAddModal">
+  <div class="modal-backdrop" id="quickAddModal" role="dialog" aria-modal="true" aria-labelledby="quickAddModalTitle">
     <div class="modal">
       <div class="card-header">
-        <h3 class="card-title">Quick Add &amp; Commands</h3>
+        <h3 class="card-title" id="quickAddModalTitle">Quick Add &amp; Commands</h3>
         <button type="button" class="btn btn-sm" id="closeQuickAdd" aria-label="Close Quick Add">&times;</button>
       </div>
       <div class="cmd-palette-wrap">
-        <input type="text" id="cmdPaletteInput" name="cmdPaletteInput" aria-label="Quick command or natural time block" placeholder="Try: 14:00-15:30 Thesis Writing #Study, or type a view/season..." style="width:100%;" autocomplete="off" />
+        <input type="text" id="cmdPaletteInput" name="cmdPaletteInput" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="cmdPaletteResults" aria-activedescendant="" aria-label="Quick command or natural time block" placeholder="Try: 14:00-15:30 Thesis Writing #Study, or type a view/season..." style="width:100%;" autocomplete="off" />
         <div class="cmd-palette-results" id="cmdPaletteResults" role="listbox" aria-label="Quick commands"></div>
       </div>
       <form id="quickAddForm" style="display:flex; flex-direction:column; gap:10px;">
@@ -2595,11 +2636,11 @@
   </div>
 
   <!-- RECIPE DECISION PREVIEW MODAL -->
-  <div class="modal-backdrop" id="recipeModal">
+  <div class="modal-backdrop" id="recipeModal" role="dialog" aria-modal="true" aria-labelledby="recipeModalTitle">
     <div class="modal">
       <div class="card-header">
         <h3 class="card-title" id="recipeModalTitle">Send Recipe to Grocery List</h3>
-        <button class="btn btn-sm" id="closeRecipeModal">&times;</button>
+        <button type="button" class="btn btn-sm" id="closeRecipeModal" aria-label="Close recipe preview">&times;</button>
       </div>
       <p style="font-size:12.5px; color:var(--muted); margin-top:0;">
         Items marked <strong>In</strong> in your Pantry are unchecked automatically. Override anything below:
@@ -2623,7 +2664,7 @@
         <button class="btn btn-sm btn-ghost btn-icon-only" onclick="toggleFloatingBuddy(false)" title="Dock back to dashboard" aria-label="Dock back to dashboard" style="padding:2px 5px;">&times;</button>
       </div>
     </div>
-    <div class="floating-buddy-stage" onclick="petBuddy()" title="Click to pet">
+    <div class="floating-buddy-stage" role="button" tabindex="0" onclick="petBuddy()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" title="Click to pet">
       <div class="buddy-art-box" style="min-width:86px;">
         <div class="buddy-hat-line" data-buddy-hat></div>
         <pre class="desk-cat-art" data-buddy-art style="min-width:86px;font-size:11px;"> /\_/\  
@@ -2657,7 +2698,7 @@
       { id: 'sage', color: '#6c8b7b', label: 'Sage' },
       { id: 'cornflower', color: '#5e7eb5', label: 'Cornflower' },
       { id: 'lilac', color: '#8b74a8', label: 'Lilac' },
-      { id: 'honey', color: '#c49547', label: 'Honey' },
+      { id: 'honey', color: '#8f6219', label: 'Honey' },
       { id: 'terracotta', color: '#b86f52', label: 'Terracotta' },
       { id: 'eucalyptus', color: '#4f8580', label: 'Eucalyptus' },
       { id: 'oat', color: '#917f6b', label: 'Oat' },
@@ -2686,6 +2727,11 @@
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
+    }
+
+    function todayIso() {
+      const dt = new Date();
+      return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
     }
 
     function shiftDate(iso, delta) {
@@ -2748,10 +2794,7 @@
           activeId: 'cat_M',
           unlocked: ['cat_M'],
           xp: 0,
-          dailyXpByDate: {},
           xpClaimed: {},
-          dailySourceCounts: {},
-          lastSourceTime: {},
           browseType: 'cat',
           shopOpen: true,
         },
@@ -2923,9 +2966,9 @@
       wellness: svgIcon('leaf'),
     };
     const DEFAULT_CARD_LAYOUT = {
-      dailyAgenda:   { x: 0,  y: 0,  w: 24, h: 9,  minW: 6, minH: 4 },
-      studyBuddy:    { x: 0,  y: 9,  w: 12, h: 12, minW: 6, minH: 4 },
-      buddyShowcase: { x: 12, y: 9,  w: 12, h: 12, minW: 8, minH: 8 },
+      dailyAgenda:   { x: 0,  y: 0,  w: 24, h: 7,  minW: 6, minH: 4, preset: 'XL' },
+      studyBuddy:    { x: 0,  y: 7,  w: 12, h: 14, minW: 6, minH: 4, preset: 'M' },
+      buddyShowcase: { x: 12, y: 7,  w: 12, h: 14, minW: 8, minH: 8, preset: 'M' },
       top3:          { x: 0,  y: 21, w: 12, h: 9,  minW: 6, minH: 4 },
       bssStatus:     { x: 12, y: 21, w: 12, h: 4,  minW: 6, minH: 3 },
       focus:         { x: 12, y: 25, w: 12, h: 5,  minW: 6, minH: 4 },
@@ -3032,9 +3075,21 @@
       if (!s.buddy || typeof s.buddy !== 'object') {
         s.buddy = { name: 'Study Buddy', pets: 0, treats: 0, bond: 3, hat: 'none', floating: false };
       }
+      if (typeof s.buddy.xp !== 'number' || Number.isNaN(s.buddy.xp)) {
+        const legacyEgg = typeof s.buddy.eggXp === 'number' && !Number.isNaN(s.buddy.eggXp) ? s.buddy.eggXp : 0;
+        const legacyExtra = typeof s.buddy.extraXp === 'number' && !Number.isNaN(s.buddy.extraXp) ? s.buddy.extraXp : 0;
+        s.buddy.xp = Math.max(0, Math.round(legacyEgg + legacyExtra));
+      }
+      delete s.buddy.eggXp;
+      delete s.buddy.extraXp;
+      delete s.buddy.dailyXpByDate;
+      delete s.buddy.dailySourceCounts;
+      delete s.buddy.lastSourceTime;
       ensureCardLayout(s.prefs);
       if (!s.gcalReadOnly) s.gcalReadOnly = {};
-      s.gcalReadOnly['2026-12-21'] = seed.gcalReadOnly['2026-12-21'];
+      if (!Object.prototype.hasOwnProperty.call(s.gcalReadOnly, '2026-12-21')) {
+        s.gcalReadOnly['2026-12-21'] = seed.gcalReadOnly['2026-12-21'];
+      }
       if (s.wellness) {
         Object.keys(s.wellness).forEach(k => {
           const w = s.wellness[k];
@@ -3285,7 +3340,7 @@
       let changed = false;
       visibleIds.forEach(id => {
         const pos = layout[id];
-        if (!pos || !pos.preset) return;
+        if (!pos || (!pos.preset && id !== 'studyBuddy' && id !== 'buddyShowcase')) return;
         const cardEl = grid.querySelector(`.card[data-card-id="${id}"]`);
         if (!cardEl) return;
         const needed = computeNoScrollRows(cardEl);
@@ -3567,6 +3622,15 @@
       document.querySelectorAll('.section-view').forEach(s => s.classList.toggle('active', s.id === 'view-' + viewName));
     };
 
+    function isTaskVisibleOnDate(t, d) {
+      if (t.skippedDates && t.skippedDates.includes(d)) return false;
+      if (t.date === d) return true;
+      if (t.recur === 'daily') return true;
+      if (t.recur === 'weekdays' && !['Sat', 'Sun'].includes(dayShort(d))) return true;
+      if (t.recur === 'weekly' && t.date <= d && dayShort(t.date) === dayShort(d)) return true;
+      return false;
+    }
+
     function renderToday() {
       const d = state.currentDate;
       document.getElementById('dateTitle').textContent = formatDateLabel(d);
@@ -3599,14 +3663,17 @@
           const tier = getEnergyTier(score);
           const nowHour = new Date().getHours();
           const win = getCircadianWindow(nowHour);
-          const openTasks = state.tasks.filter(t => !t.done && (!t.skippedDates || !t.skippedDates.includes(d)));
+          const openTasks = state.tasks.filter(t => !t.done && isTaskVisibleOnDate(t, d));
           const lowDrain = openTasks.filter(t => t.category === 'Home' || t.category === 'Personal');
           const steadyOrDeep = openTasks.filter(t => t.category === 'Study' || t.category === 'Work');
           const doNow = score <= 76
             ? (lowDrain[0] || openTasks[0] || { text: 'Take a 10-15 min reset or light prep before the evening session', category: 'Low Drain' })
             : (steadyOrDeep[0] || openTasks[0] || { text: 'Tackle highest-priority Active Focus block', category: 'Study' });
-          const quickWin = lowDrain.find(t => t.id !== doNow.id) || { text: '10-minute desk & kitchen reset', category: 'Home' };
-          const laterList = openTasks.filter(t => t.id !== doNow.id && t.id !== quickWin.id).slice(0, 3);
+          const fallbackWin = doNow.text === '10-minute desk & kitchen reset'
+            ? { text: '5-minute stretch & water break', category: 'Low Drain' }
+            : { text: '10-minute desk & kitchen reset', category: 'Home' };
+          const quickWin = lowDrain.find(t => t.id !== doNow.id && t.text !== doNow.text) || fallbackWin;
+          const laterList = openTasks.filter(t => t.id !== doNow.id && t.id !== quickWin.id && t.text !== doNow.text && t.text !== quickWin.text).slice(0, 3);
 
           const card = document.createElement('div');
           card.className = 'card';
@@ -3663,7 +3730,7 @@
         bssStatus: () => {
           const card = document.createElement('div');
           card.className = 'card';
-          const ver = bssContext ? bssContext.version : '0.7.5';
+          const ver = bssContext ? bssContext.version : '0.8.1';
           const skillsCount = bssContext ? bssContext.skillsCount : '--';
           const statusMsg = bssContext ? bssContext.pipelineMessage : 'Copied from brightspace-study-sync-desktop';
           card.innerHTML = `
@@ -3757,13 +3824,7 @@
 
         todos: () => {
           const activeFilter = state.prefs.todoFilter || 'All';
-          const allToday = state.tasks.filter(t => {
-            if (t.skippedDates && t.skippedDates.includes(d)) return false;
-            if (t.date === d) return true;
-            if (t.recur === 'daily') return true;
-            if (t.recur === 'weekdays' && !['Sat', 'Sun'].includes(dayShort(d))) return true;
-            return false;
-          });
+          const allToday = state.tasks.filter(t => isTaskVisibleOnDate(t, d));
           const visible = activeFilter === 'All' ? allToday : allToday.filter(t => t.category === activeFilter);
           const doneCount = allToday.filter(t => t.done).length;
           const card = document.createElement('div');
@@ -3779,7 +3840,7 @@
             <div class="item-list">
               ${visible.map(t => `
                 <div class="item-row ${t.done ? 'done' : ''}">
-                  <input type="checkbox" id="taskDone_${esc(t.id)}" name="taskDone_${esc(t.id)}" aria-label="Complete task: ${esc(t.text)}" ${t.done ? 'checked' : ''} onchange="toggleTask('${esc(t.id)}')" />
+                  <input type="checkbox" id="taskDone_${esc(t.id)}" name="taskDone_${esc(t.id)}" aria-label="Complete task: ${esc(t.text)}" ${t.done ? 'checked' : ''} data-task-action="toggle" data-task-id="${esc(t.id)}" />
                   <div class="item-main">
                     <label for="taskDone_${esc(t.id)}" class="item-text" style="cursor:pointer;">${esc(t.text)}</label>
                     <div class="item-meta pop-md">
@@ -3788,8 +3849,8 @@
                       ${t.recur !== 'none' ? `<span class="badge badge-ok">Repeats ${esc(t.recur)}</span>` : ''}
                     </div>
                   </div>
-                  ${t.recur !== 'none' ? `<button type="button" class="btn btn-sm btn-ghost pop-md" onclick="skipTask('${esc(t.id)}')" title="Skip today only">Skip</button>` : ''}
-                  <button type="button" class="btn btn-sm btn-ghost" aria-label="Delete task" onclick="deleteTask('${esc(t.id)}')">&times;</button>
+                  ${t.recur !== 'none' ? `<button type="button" class="btn btn-sm btn-ghost pop-md" data-task-action="skip" data-task-id="${esc(t.id)}" title="Skip today only">Skip</button>` : ''}
+                  <button type="button" class="btn btn-sm btn-ghost" aria-label="Delete task" data-task-action="delete" data-task-id="${esc(t.id)}">&times;</button>
                 </div>
               `).join('') || `
                 <div class="empty-cat-box">
@@ -3828,7 +3889,7 @@
                       </div>
                     </div>
                     <div class="mini-heat pop-wide-flex" title="Last 7 days (click to toggle)">
-                      ${last7.map(iso => `<span class="mini-heat-dot ${h.dates.includes(iso) ? 'on' : ''}" title="${iso}" onclick="toggleHabit('${esc(h.id)}', '${iso}')"></span>`).join('')}
+                      ${last7.map(iso => `<span class="mini-heat-dot ${h.dates.includes(iso) ? 'on' : ''}" role="button" tabindex="0" aria-label="Toggle ${esc(h.name)} on ${iso}" aria-pressed="${h.dates.includes(iso) ? 'true' : 'false'}" title="${iso}" onclick="toggleHabit('${esc(h.id)}', '${iso}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}"></span>`).join('')}
                     </div>
                   </div>
                 `;
@@ -3847,7 +3908,7 @@
           const cur = typeof getActiveBuddy === 'function' ? getActiveBuddy() : null;
           const catalog = typeof getBuddyCatalog === 'function' ? getBuddyCatalog() : [];
           const types = Array.isArray(window.BUDDY_TYPES) ? window.BUDDY_TYPES : [];
-          const hearts = '♥'.repeat(Math.min(5, Math.max(1, Math.floor(b.bond || 3))));
+          const hearts = '♥\uFE0E'.repeat(Math.min(5, Math.max(1, Math.floor(b.bond || 3))));
           const xp = b.xp || 0;
           const eggPct = Math.min(100, Math.round((xp / EGG_HATCH_COST) * 100));
           const eggReady = xp >= EGG_HATCH_COST;
@@ -3857,7 +3918,7 @@
           card.className = 'card';
           card.innerHTML = `
             ${cardHeaderHtml('studyBuddy', esc(b.name || 'Study Buddy'), `<span class="badge" data-buddy-species>${cur ? `${esc(cur.name)} · ${cur.size}` : 'Kitten · M'}</span><span class="badge">${hearts}</span>`)}
-            <div class="buddy-hero" onclick="petBuddy()" title="Click to pet">
+            <div class="buddy-hero" role="button" tabindex="0" onclick="petBuddy()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" title="Click to pet">
               <div class="buddy-art-box">
                 <div class="buddy-hat-line" data-buddy-hat></div>
                 <pre class="desk-cat-art" data-buddy-art> /\\_/\\  \n( ^.^ ) \n > ^ <  </pre>
@@ -3962,7 +4023,7 @@
           card.className = 'card';
           card.innerHTML = `
             ${cardHeaderHtml('buddyShowcase', `${esc(b.name || 'Study Buddy')} · Full-Art`, `<span class="badge" data-buddy-species>${cur ? `${esc(cur.name)} · ${cur.size}` : 'Kitten · M'}</span>`)}
-            <div class="buddy-fullart-stage" data-scene="${esc(resolvedScene)}" onclick="petBuddy()" title="Click to pet">
+            <div class="buddy-fullart-stage" role="button" tabindex="0" data-scene="${esc(resolvedScene)}" onclick="petBuddy()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" title="Click to pet">
               <div class="buddy-hat-line" data-buddy-hat style="font-size:16px;min-height:18px;"></div>
               <pre class="buddy-fullart-pre" data-buddy-fullart data-size="${cur ? cur.size : 'M'}"></pre>
               <div class="buddy-fullart-meta">
@@ -4440,12 +4501,13 @@
       const clamped = Math.max(0, Math.min(23 * 60 + 59, Math.round(total)));
       return `${String(Math.floor(clamped / 60)).padStart(2, '0')}:${String(clamped % 60).padStart(2, '0')}`;
     }
-    function assignOverlapLanes(items) {
+    function assignOverlapLanes(items, minDurationMin = 15) {
       const enriched = items.map(ev => {
         const s = parseMin(ev.start);
         const e = Math.max(s + 15, parseMin(ev.end));
-        return { ...ev, _s: s, _e: e, _col: 0, _cols: 1 };
-      }).sort((a, b) => a._s - b._s || b._e - a._e);
+        const visualEnd = Math.max(e, s + minDurationMin);
+        return { ...ev, _s: s, _e: e, _ve: visualEnd, _col: 0, _cols: 1 };
+      }).sort((a, b) => a._s - b._s || b._ve - a._ve);
       let cluster = [];
       let clusterEnd = -1;
       const flushCluster = () => {
@@ -4453,8 +4515,8 @@
         const laneEnds = [];
         cluster.forEach(ev => {
           let lane = laneEnds.findIndex(end => end <= ev._s);
-          if (lane === -1) { lane = laneEnds.length; laneEnds.push(ev._e); }
-          else laneEnds[lane] = ev._e;
+          if (lane === -1) { lane = laneEnds.length; laneEnds.push(ev._ve); }
+          else laneEnds[lane] = ev._ve;
           ev._col = lane;
         });
         const total = Math.max(1, laneEnds.length);
@@ -4465,7 +4527,7 @@
       enriched.forEach(ev => {
         if (cluster.length && ev._s >= clusterEnd) flushCluster();
         cluster.push(ev);
-        clusterEnd = Math.max(clusterEnd, ev._e);
+        clusterEnd = Math.max(clusterEnd, ev._ve);
       });
       flushCluster();
       return enriched;
@@ -4553,11 +4615,12 @@
     }
     function buildTimelineHtml(merged, activeIso) {
       if (!merged.length) return buildEmptySchedHtml();
-      const placed = assignOverlapLanes(merged);
+      const pxPerHour = 32;
+      const minVisualMin = (26 / pxPerHour) * 60;
+      const placed = assignOverlapLanes(merged, minVisualMin);
       const minH = Math.min(8, ...placed.map(ev => Math.floor(ev._s / 60)));
       const maxH = Math.max(21, ...placed.map(ev => Math.ceil(ev._e / 60)));
       const totalMins = Math.max(120, (maxH - minH) * 60);
-      const pxPerHour = 32;
       const railH = (maxH - minH) * pxPerHour;
       const hourTicks = [];
       for (let h = minH; h <= maxH; h++) {
@@ -4566,7 +4629,7 @@
       }
       const now = new Date();
       const nowMin = now.getHours() * 60 + now.getMinutes();
-      const showNow = nowMin >= minH * 60 && nowMin <= maxH * 60;
+      const showNow = activeIso === todayIso() && nowMin >= minH * 60 && nowMin <= maxH * 60;
       const nowTop = ((nowMin - minH * 60) / totalMins) * railH;
       const editingEv = placed.find(ev => !ev.readOnly && ev.id === editingBlockId);
       return `
@@ -4624,8 +4687,14 @@
       const list = state.timeBlocks[d] || [];
       const b = list.find(x => x.id === id);
       if (!b) return;
-      b.start = document.getElementById(`editBlkStart_${id}`).value || b.start;
-      b.end = document.getElementById(`editBlkEnd_${id}`).value || b.end;
+      const nextStart = document.getElementById(`editBlkStart_${id}`).value || b.start;
+      const nextEnd = document.getElementById(`editBlkEnd_${id}`).value || b.end;
+      if (parseMin(nextEnd) <= parseMin(nextStart)) {
+        showToast('End time must be after start time.');
+        return;
+      }
+      b.start = nextStart;
+      b.end = nextEnd;
       const newTitle = document.getElementById(`editBlkTitle_${id}`).value.trim();
       if (newTitle) b.title = newTitle;
       b.category = document.getElementById(`editBlkCat_${id}`).value || b.category;
@@ -4665,12 +4734,18 @@
     // Handlers
     window.addBlock = function(e) {
       e.preventDefault();
+      const start = document.getElementById('blkStart').value;
+      const end = document.getElementById('blkEnd').value;
+      if (parseMin(end) <= parseMin(start)) {
+        showToast('End time must be after start time.');
+        return;
+      }
       const d = state.currentDate;
       if (!state.timeBlocks[d]) state.timeBlocks[d] = [];
       state.timeBlocks[d].push({
         id: 'tb_' + Date.now(),
-        start: document.getElementById('blkStart').value,
-        end: document.getElementById('blkEnd').value,
+        start,
+        end,
         title: document.getElementById('blkTitle').value.trim(),
         category: document.getElementById('blkCat').value,
       });
@@ -4773,10 +4848,23 @@
     };
     window.setWellness = function(field, val) {
       const d = state.currentDate;
+      const prevEl = document.activeElement;
+      const prevId = prevEl && prevEl.id ? prevEl.id : '';
+      const prevSelStart = (prevEl && typeof prevEl.selectionStart === 'number') ? prevEl.selectionStart : null;
+      const prevSelEnd = (prevEl && typeof prevEl.selectionEnd === 'number') ? prevEl.selectionEnd : null;
       if (!state.wellness[d]) state.wellness[d] = { feeling: 0, mood: 0, moodLabel: '', water: 0, sleep: 0, reflection: '' };
       state.wellness[d][field] = val;
       saveState();
       renderAll();
+      if (prevId) {
+        const nextEl = document.getElementById(prevId);
+        if (nextEl && document.activeElement !== nextEl) {
+          nextEl.focus({ preventScroll: true });
+          if (prevSelStart !== null && prevSelEnd !== null && typeof nextEl.setSelectionRange === 'function') {
+            try { nextEl.setSelectionRange(prevSelStart, prevSelEnd); } catch (_) {}
+          }
+        }
+      }
     };
 
     // Non-destructive Focus Timer (with elapsed-time verification against 00:00 restart spam)
@@ -4853,7 +4941,7 @@
                 <td>${esc(h.name)} <span class="badge">${esc(h.cadence)}</span></td>
                 ${gridDates.map(iso => {
                   const on = h.dates.includes(iso);
-                  return `<td><span class="cell-tick ${on ? 'on' : ''}" title="${iso}" onclick="toggleHabit('${esc(h.id)}', '${iso}')"></span></td>`;
+                  return `<td><span class="cell-tick ${on ? 'on' : ''}" role="button" tabindex="0" aria-label="Toggle ${esc(h.name)} on ${iso}" aria-pressed="${on ? 'true' : 'false'}" title="${iso}" onclick="toggleHabit('${esc(h.id)}', '${iso}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}"></span></td>`;
                 }).join('')}
               </tr>
             `).join('')}
@@ -4982,7 +5070,9 @@
           </label>
         `;
       }).join('');
-      document.getElementById('recipeModal').classList.add('open');
+      const recModalEl = document.getElementById('recipeModal');
+      if (window._openModal) window._openModal(recModalEl);
+      else recModalEl.classList.add('open');
     };
     window.toggleGrocery = function(id) {
       const g = state.groceries.find(x => x.id === id);
@@ -5064,7 +5154,7 @@
               <span>${'★'.repeat(c.rating)}${'☆'.repeat(5 - c.rating)}</span>
             </div>
           </div>
-          <button class="btn btn-sm btn-ghost" onclick="deleteCol(${i})">&times;</button>
+          <button type="button" class="btn btn-sm btn-ghost" aria-label="Delete collection item" onclick="deleteCol(${i})">&times;</button>
         </div>
       `).join('');
 
@@ -5123,9 +5213,9 @@
       const savedSeason = localStorage.getItem(LS_SEASON) || 'none';
       const season = auto ? getMeteorologicalSeason(state.currentDate) : savedSeason;
       const savedMotion = localStorage.getItem(LS_MOTION);
-      const motion = (savedMotion === 'off' || savedMotion === 'subtle' || savedMotion === 'full')
-        ? savedMotion
-        : (season !== 'none' ? 'subtle' : 'off');
+      const motion = (season === 'none')
+        ? 'off'
+        : ((savedMotion === 'off' || savedMotion === 'subtle' || savedMotion === 'full') ? savedMotion : 'subtle');
       return { season, auto, motion };
     }
     function renderSeasonalAmbient(season, motion) {
@@ -5152,7 +5242,12 @@
       const { season, auto, motion } = getSeasonPrefs();
       document.documentElement.setAttribute('data-season', season);
       document.querySelectorAll('[data-season-btn]').forEach(btn => btn.classList.toggle('active', btn.dataset.seasonBtn === season));
-      document.querySelectorAll('[data-motion-btn]').forEach(btn => btn.classList.toggle('active', btn.dataset.motionBtn === motion));
+      document.querySelectorAll('[data-motion-btn]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.motionBtn === motion);
+        const disableMotion = season === 'none' && btn.dataset.motionBtn !== 'off';
+        btn.disabled = disableMotion;
+        btn.title = disableMotion ? 'Select a seasonal preset first to enable ambient motion' : '';
+      });
       const autoEl = document.getElementById('seasonAutoToggle');
       if (autoEl) autoEl.checked = auto;
       renderSeasonalAmbient(season, motion);
@@ -5160,14 +5255,10 @@
     window.setSeasonPreset = function(season) {
       localStorage.setItem(LS_SEASON_AUTO, '0');
       localStorage.setItem(LS_SEASON, season);
-      if (season !== 'none' && !localStorage.getItem(LS_MOTION)) {
-        localStorage.setItem(LS_MOTION, 'subtle');
-      } else if (season === 'none') {
-        localStorage.setItem(LS_MOTION, 'off');
-      }
       applySeasonPrefs();
     };
     window.setAmbientMotion = function(motion) {
+      if (getSeasonPrefs().season === 'none' && motion !== 'off') return;
       localStorage.setItem(LS_MOTION, motion);
       applySeasonPrefs();
     };
@@ -5229,6 +5320,7 @@
       const openBtn = document.getElementById('drawerOpenBtn');
       const closeBtn = document.getElementById('drawerCloseBtn');
       const mainEl = document.getElementById('mainContent');
+      const floatingBuddy = document.getElementById('floatingBuddy');
       const mq = window.matchMedia('(max-width: 900px)');
       if (!sidebar || !scroller || !sheet || !openBtn || !mainEl) return;
 
@@ -5243,30 +5335,60 @@
           sidebar.removeAttribute('role');
           sidebar.removeAttribute('aria-modal');
           mainEl.inert = false;
+          if (floatingBuddy) floatingBuddy.inert = false;
           openBtn.setAttribute('aria-expanded', 'false');
         }
       };
       syncMode();
       mq.addEventListener('change', syncMode);
 
-      const closeDrawer = () => {
-        if (!mq.matches || !sidebar.hasAttribute('aria-modal')) return;
-        scroller.scrollTo({ left: scroller.offsetWidth, behavior: 'auto' });
+      let isOpening = false;
+      let openingTimer = null;
+      let closingTimer = null;
+      let shouldRestoreFocus = true;
+      const clearOpening = () => {
+        isOpening = false;
+        if (openingTimer) { clearTimeout(openingTimer); openingTimer = null; }
       };
-      const finishClose = () => {
-        if (!sidebar.hasAttribute('aria-modal')) return;
+      const clearClosing = () => {
+        if (closingTimer) { clearTimeout(closingTimer); closingTimer = null; }
+      };
+
+      const finishClose = (restoreFocus = shouldRestoreFocus) => {
+        if (isOpening || !sidebar.hasAttribute('aria-modal')) return;
+        clearClosing();
         try { sidebar.hidePopover(); } catch (_) {}
         mainEl.inert = false;
+        if (floatingBuddy) floatingBuddy.inert = false;
         sidebar.removeAttribute('aria-modal');
         openBtn.setAttribute('aria-expanded', 'false');
-        openBtn.focus();
+        if (restoreFocus) openBtn.focus();
+        shouldRestoreFocus = true;
+      };
+      const closeDrawer = (restoreFocus = true) => {
+        if (!mq.matches || !sidebar.hasAttribute('aria-modal')) return;
+        shouldRestoreFocus = restoreFocus;
+        clearOpening();
+        clearClosing();
+        scroller.scrollTo({ left: scroller.offsetWidth, behavior: 'auto' });
+        closingTimer = setTimeout(() => {
+          if (isOpening || !sidebar.hasAttribute('aria-modal')) return;
+          const sheetOffscreen = sheet.getBoundingClientRect().right <= 2 || (sheet.offsetWidth > 0 && scroller.scrollLeft >= sheet.offsetWidth - 2);
+          if (sheetOffscreen) finishClose(shouldRestoreFocus);
+        }, 550);
       };
       const openDrawer = async () => {
         if (!mq.matches) return;
         const ap = document.getElementById('appearancePopover');
         if (ap && ap.matches(':popover-open')) { try { ap.hidePopover(); } catch (_) {} }
+        shouldRestoreFocus = true;
+        clearClosing();
+        isOpening = true;
+        if (openingTimer) clearTimeout(openingTimer);
+        openingTimer = setTimeout(clearOpening, 600);
         try { sidebar.showPopover(); } catch (_) {}
         mainEl.inert = true;
+        if (floatingBuddy) floatingBuddy.inert = true;
         sidebar.setAttribute('aria-modal', 'true');
         openBtn.setAttribute('aria-expanded', 'true');
         if (!CSS.supports('scroll-initial-target', 'nearest')) {
@@ -5275,6 +5397,13 @@
         }
         scroller.scrollTo({ left: 0, behavior: 'auto' });
       };
+      scroller.addEventListener('scrollend', () => {
+        if (isOpening && scroller.scrollLeft <= 2) {
+          clearOpening();
+        } else if (!isOpening && sheet.offsetWidth > 0 && scroller.scrollLeft >= sheet.offsetWidth - 2) {
+          finishClose(shouldRestoreFocus);
+        }
+      }, { passive: true });
       if (!CSS.supports('animation-timeline: scroll()')) {
         scroller.addEventListener('scroll', () => {
           if (!sheet.offsetWidth) return;
@@ -5285,26 +5414,30 @@
       const obs = new IntersectionObserver((entries) => {
         const entry = entries[entries.length - 1];
         if (!entry) return;
-        if (entry.intersectionRatio < 0.05) finishClose();
-      }, { root: sidebar, threshold: [0.02, 0.98] });
+        if (isOpening && entry.intersectionRatio >= 0.95) {
+          clearOpening();
+          return;
+        }
+        if (!isOpening && entry.intersectionRatio < 0.05) finishClose(shouldRestoreFocus);
+      }, { root: sidebar, threshold: [0.02, 0.95, 0.98] });
       obs.observe(sheet);
 
       openBtn.addEventListener('click', openDrawer);
-      if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+      if (closeBtn) closeBtn.addEventListener('click', () => closeDrawer(true));
       sidebar.addEventListener('click', (e) => {
-        if (mq.matches && !sheet.contains(e.target)) closeDrawer();
+        if (mq.matches && !sheet.contains(e.target)) closeDrawer(true);
       });
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && sidebar.hasAttribute('aria-modal')) closeDrawer();
+        if (e.key === 'Escape' && sidebar.hasAttribute('aria-modal')) closeDrawer(true);
       });
       const apTrigger = document.getElementById('appearanceTriggerBtn');
       if (apTrigger) {
         apTrigger.addEventListener('click', () => {
-          if (mq.matches && sidebar.hasAttribute('aria-modal')) closeDrawer();
+          if (mq.matches && sidebar.hasAttribute('aria-modal')) closeDrawer(false);
         });
       }
       document.querySelectorAll('#mainNav button').forEach(btn => {
-        btn.addEventListener('click', () => { if (mq.matches) closeDrawer(); });
+        btn.addEventListener('click', () => { if (mq.matches) closeDrawer(true); });
       });
       window._closeMobileDrawer = closeDrawer;
     }
@@ -5320,7 +5453,6 @@
         // Clicking any base theme clears seasonal preset and turns off Auto by Date
         localStorage.setItem(LS_SEASON_AUTO, '0');
         localStorage.setItem(LS_SEASON, 'none');
-        localStorage.setItem(LS_MOTION, 'off');
         saveState();
         applyPrefs();
         applySeasonPrefs();
@@ -5333,9 +5465,6 @@
       if (seasonAutoEl) {
         seasonAutoEl.addEventListener('change', (e) => {
           localStorage.setItem(LS_SEASON_AUTO, e.target.checked ? '1' : '0');
-          if (e.target.checked && !localStorage.getItem(LS_MOTION)) {
-            localStorage.setItem(LS_MOTION, 'subtle');
-          }
           applySeasonPrefs();
         });
       }
@@ -5439,26 +5568,89 @@
         box.innerHTML = `<strong>Search Results (${hits.length})</strong><div style="margin-top:7px;font-size:12.5px;">${hits.length ? hits.map(h => `<div>• ${esc(h)}</div>`).join('') : 'No matches found.'}</div>`;
       });
 
+      const todayGridEl = document.getElementById('todayGrid');
+      if (todayGridEl && !todayGridEl.dataset.taskDelegated) {
+        todayGridEl.dataset.taskDelegated = '1';
+        todayGridEl.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-task-action="skip"], [data-task-action="delete"]');
+          if (!btn) return;
+          const id = btn.dataset.taskId;
+          if (btn.dataset.taskAction === 'skip') window.skipTask(id);
+          else if (btn.dataset.taskAction === 'delete') window.deleteTask(id);
+        });
+        todayGridEl.addEventListener('change', (e) => {
+          const cb = e.target.closest('[data-task-action="toggle"]');
+          if (cb) window.toggleTask(cb.dataset.taskId);
+        });
+      }
+
       const qaModal = document.getElementById('quickAddModal');
       const recModal = document.getElementById('recipeModal');
       const cmdInp = document.getElementById('cmdPaletteInput');
       const cmdList = document.getElementById('cmdPaletteResults');
+      const modalLastFocus = new WeakMap();
+      const getFocusable = (container) => Array.from(container.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')).filter(el => el.offsetParent !== null);
+      const openModal = (m, focusEl) => {
+        if (!m) return;
+        modalLastFocus.set(m, document.activeElement);
+        m.classList.add('open');
+        const target = focusEl || getFocusable(m)[0];
+        if (target) target.focus();
+      };
+      const closeModal = (m) => {
+        if (!m || !m.classList.contains('open')) return;
+        m.classList.remove('open');
+        const prev = modalLastFocus.get(m);
+        modalLastFocus.delete(m);
+        if (prev && typeof prev.focus === 'function' && document.contains(prev)) prev.focus();
+      };
+      window._openModal = openModal;
+      window._closeModal = closeModal;
+
       let cmdMatches = [];
+      let cmdSelectedIdx = 0;
+      const updateCmdSelection = () => {
+        if (!cmdList) return;
+        const items = cmdList.querySelectorAll('[data-cmd-idx]');
+        items.forEach((el, idx) => {
+          const isSel = idx === cmdSelectedIdx;
+          el.classList.toggle('selected', isSel);
+          el.setAttribute('aria-selected', isSel ? 'true' : 'false');
+          if (isSel) el.scrollIntoView({ block: 'nearest' });
+        });
+        if (cmdInp) {
+          cmdInp.setAttribute('aria-expanded', cmdMatches.length > 0 ? 'true' : 'false');
+          cmdInp.setAttribute('aria-activedescendant', cmdMatches.length > 0 ? `cmdOpt_${cmdSelectedIdx}` : '');
+        }
+      };
       const renderCmdList = () => {
         if (!cmdInp || !cmdList) return;
         cmdMatches = getQuickCommands(cmdInp.value || '');
+        cmdSelectedIdx = 0;
         cmdList.innerHTML = cmdMatches.map((c, idx) =>
-          `<button type="button" class="cmd-item ${idx === 0 ? 'selected' : ''}" role="option" aria-selected="${idx === 0 ? 'true' : 'false'}" data-cmd-idx="${idx}"><span>${esc(c.label)}</span><span class="badge">${esc(c.hint)}</span></button>`
+          `<button type="button" id="cmdOpt_${idx}" class="cmd-item ${idx === cmdSelectedIdx ? 'selected' : ''}" role="option" aria-selected="${idx === cmdSelectedIdx ? 'true' : 'false'}" data-cmd-idx="${idx}"><span>${esc(c.label)}</span><span class="badge">${esc(c.hint)}</span></button>`
         ).join('');
+        cmdInp.setAttribute('aria-expanded', cmdMatches.length > 0 ? 'true' : 'false');
+        cmdInp.setAttribute('aria-activedescendant', cmdMatches.length > 0 ? 'cmdOpt_0' : '');
       };
       if (cmdInp && cmdList) {
         cmdInp.addEventListener('input', renderCmdList);
         cmdInp.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' && cmdMatches.length) {
+          if (!cmdMatches.length) return;
+          if (e.key === 'ArrowDown') {
             e.preventDefault();
-            cmdMatches[0].run();
+            cmdSelectedIdx = (cmdSelectedIdx + 1) % cmdMatches.length;
+            updateCmdSelection();
+          } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            cmdSelectedIdx = (cmdSelectedIdx - 1 + cmdMatches.length) % cmdMatches.length;
+            updateCmdSelection();
+          } else if (e.key === 'Enter') {
+            e.preventDefault();
+            const chosen = cmdMatches[cmdSelectedIdx] || cmdMatches[0];
+            closeModal(qaModal);
+            chosen.run();
             cmdInp.value = '';
-            qaModal.classList.remove('open');
           }
         });
         cmdList.addEventListener('click', (e) => {
@@ -5466,32 +5658,45 @@
           if (!btn) return;
           const cmd = cmdMatches[Number(btn.dataset.cmdIdx)];
           if (cmd) {
+            closeModal(qaModal);
             cmd.run();
             cmdInp.value = '';
-            qaModal.classList.remove('open');
           }
         });
       }
       const openQuickPalette = () => {
-        if (window._closeMobileDrawer) window._closeMobileDrawer();
-        qaModal.classList.add('open');
+        if (window._closeMobileDrawer) window._closeMobileDrawer(false);
         renderCmdList();
-        if (cmdInp) cmdInp.focus();
-        else document.getElementById('qaText').focus();
+        openModal(qaModal, cmdInp || document.getElementById('qaText'));
       };
       document.getElementById('quickAddBtn').onclick = openQuickPalette;
       const sideQaBtn = document.getElementById('sidebarQuickAddBtn');
       if (sideQaBtn) sideQaBtn.onclick = openQuickPalette;
-      document.getElementById('closeQuickAdd').onclick = () => qaModal.classList.remove('open');
-      document.getElementById('cancelQuickAdd').onclick = () => qaModal.classList.remove('open');
-      document.getElementById('closeRecipeModal').onclick = () => recModal.classList.remove('open');
-      document.getElementById('cancelRecipeModal').onclick = () => recModal.classList.remove('open');
+      document.getElementById('closeQuickAdd').onclick = () => closeModal(qaModal);
+      document.getElementById('cancelQuickAdd').onclick = () => closeModal(qaModal);
+      document.getElementById('closeRecipeModal').onclick = () => closeModal(recModal);
+      document.getElementById('cancelRecipeModal').onclick = () => closeModal(recModal);
 
       [qaModal, recModal].forEach(m => {
-        m.addEventListener('click', (e) => { if (e.target === m) m.classList.remove('open'); });
+        m.addEventListener('click', (e) => { if (e.target === m) closeModal(m); });
       });
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') { qaModal.classList.remove('open'); recModal.classList.remove('open'); }
+        const activeModal = qaModal.classList.contains('open') ? qaModal : (recModal.classList.contains('open') ? recModal : null);
+        if (e.key === 'Tab' && activeModal) {
+          const focusable = getFocusable(activeModal);
+          if (focusable.length) {
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+            if (e.shiftKey && (document.activeElement === first || !activeModal.contains(document.activeElement))) {
+              e.preventDefault();
+              last.focus();
+            } else if (!e.shiftKey && (document.activeElement === last || !activeModal.contains(document.activeElement))) {
+              e.preventDefault();
+              first.focus();
+            }
+          }
+        }
+        if (e.key === 'Escape') { closeModal(qaModal); closeModal(recModal); }
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
           e.preventDefault();
           openQuickPalette();
@@ -5521,7 +5726,7 @@
           state.notebook += `\n• ${text}`;
         }
         document.getElementById('qaText').value = '';
-        qaModal.classList.remove('open');
+        closeModal(qaModal);
         saveState();
         renderAll();
         showToast('Added to planner.');
@@ -5536,7 +5741,7 @@
             added++;
           }
         });
-        recModal.classList.remove('open');
+        closeModal(recModal);
         saveState();
         renderMeals();
         showToast(`Added ${added} item(s) to Grocery List.`);
@@ -5570,7 +5775,7 @@
       celebrate: ['(=^v^=)', '(\\^.^/)', '(=^v^=)', '(*^.^*)'],
       drag:      ['(=O.O=)', '(=o.o=)', '(=O.O=)'],
       sync:      ['(=o.o=)', '(=>.<=)', '(=o.o=)'],
-      pet:       ['(=^w^=)', '(=^.^=)♥', '(=^w^=)', '(=^.^=)~'],
+      pet:       ['(=^w^=)', '(=^.^=)♥\uFE0E', '(=^w^=)', '(=^.^=)~'],
       eat:       ['(=^o^=)', '(=^.^=)><', '(=^o^=)m', '(=^w^=)~'],
       play:      ['(=^.^=)o', '(=O.O=)~', '(=^v^=)o', '(=^.^=)~'],
       stretch:   ['(=-.-=)~', '(=~.~=)~', '(=^.^=)~'],
@@ -5610,9 +5815,9 @@
         ' /\\_/\\ :\n( >.< ) \n > ^ <  ',
       ],
       pet: [
-        ' /\\_/\\ ♥\n( ^w^ ) \n > ^ < ~',
-        ' /\\_/\\  \n( ^.^ )♥\n > ^ < ~',
-        ' /\\_/\\ ♥\n( ^w^ ) \n > ^ <  ',
+        ' /\\_/\\ ♥\uFE0E\n( ^w^ ) \n > ^ < ~',
+        ' /\\_/\\  \n( ^.^ )♥\uFE0E\n > ^ < ~',
+        ' /\\_/\\ ♥\uFE0E\n( ^w^ ) \n > ^ <  ',
       ],
       eat: [
         ' /\\_/\\  \n( ^o^ )><\n > ^ <  ',
@@ -5666,6 +5871,11 @@
         const legacyExtra = typeof state.buddy.extraXp === 'number' && !Number.isNaN(state.buddy.extraXp) ? state.buddy.extraXp : 0;
         state.buddy.xp = Math.max(0, Math.round(legacyEgg + legacyExtra));
       }
+      delete state.buddy.eggXp;
+      delete state.buddy.extraXp;
+      delete state.buddy.dailyXpByDate;
+      delete state.buddy.dailySourceCounts;
+      delete state.buddy.lastSourceTime;
       if (!state.buddy.xpClaimed || typeof state.buddy.xpClaimed !== 'object') state.buddy.xpClaimed = {};
       if (!state.buddy.browseType) {
         const cur = getBuddyById(state.buddy.activeId);
@@ -5850,14 +6060,14 @@
       const cur = getActiveBuddy();
       if (!cur) return;
       const siblings = getBuddyCatalog().filter(x => x.type === cur.type);
-      const extraXp = b.extraXp || 0;
+      const xp = b.xp || 0;
       host.innerHTML = siblings.map(item => {
         const owned = b.unlocked.includes(item.id);
         const active = b.activeId === item.id;
-        const canBuy = !owned && extraXp >= item.cost;
+        const canBuy = !owned && xp >= item.cost;
         const cls = active ? 'active' : (canBuy ? 'unlock-ready' : (!owned ? 'locked-tier' : ''));
         const label = owned ? item.size : (canBuy ? `${svgIcon('unlock', true)}${item.size}` : `${svgIcon('lock', true)}${item.size}`);
-        return `<button class="chip-btn ${cls}" onclick="selectBuddy('${item.id}')" title="${esc(item.name)}${owned ? '' : (canBuy ? ` (Ready! Unlock for ${item.cost} Extra XP)` : ` (${extraXp}/${item.cost} Extra XP)`)}">${label}</button>`;
+        return `<button class="chip-btn ${cls}" onclick="selectBuddy('${item.id}')" title="${esc(item.name)}${owned ? '' : (canBuy ? ` (Ready! Unlock for ${item.cost} Study XP)` : ` (${xp}/${item.cost} Study XP)`)}">${label}</button>`;
       }).join('');
     }
 
@@ -6010,7 +6220,7 @@
             art: chibiList[idxChibi],
             state: active.label,
             caption: active.caption,
-          }, '*');
+          }, window.location.origin);
         } catch (_) {}
       }
     }
