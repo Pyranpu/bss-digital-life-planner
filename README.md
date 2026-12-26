@@ -12,7 +12,7 @@
 
 Standalone browser companion for **[Brightspace Study Sync](https://github.com/Pyranpu/brightspace-study-sync)** running on `http://127.0.0.1:9496` with zero npm dependencies, zero cloud tracking, and strict NotebookLM source isolation.
 
-[![Version v0.7.5](https://img.shields.io/badge/VERSION-V0.7.5-16a34a?style=for-the-badge)](extension.json)
+[![Version v0.8.1](https://img.shields.io/badge/VERSION-V0.8.1-16a34a?style=for-the-badge)](extension.json)
 [![Runtime: Node.js 18+ | Zero Deps](https://img.shields.io/badge/RUNTIME-NODE.JS%2018%2B%20%7C%20ZERO%20DEPS-2563eb?style=for-the-badge)](#get-started-zero-dependencies-15-seconds)
 [![Privacy: 100% Local](https://img.shields.io/badge/PRIVACY-100%25%20LOCAL-0f7490?style=for-the-badge)](#how-it-stays-local-and-isolated)
 [![Cost: Free & Open Source](https://img.shields.io/badge/COST-FREE%20%26%20OPEN%20SOURCE-0f172a?style=for-the-badge)](extension.json)
